@@ -117,15 +117,15 @@ const NAV_ITEMS: NavItem[] = [
   { id:"dashboard", label:"Dashboard",         icon:<Icon id="dashboard" size={15}/>, section:"Main" },
   { id:"bookings",  label:"Bookings",          icon:<Icon id="bookings"  size={15}/> },
   { id:"calendar",  label:"Calendar",          icon:<Icon id="calendar"  size={15}/> },
-  { id:"packages",  label:"Packages",          icon:<Icon id="packages"  size={15}/> },
+  { id:"packages",  label:"Packages",          icon:<Icon id="packages"  size={15}/>, section:"Services" },
   { id:"addons",    label:"Add-ons",           icon:<Icon id="addons"    size={15}/> },
-  { id:"layouts",   label:"Layouts",           icon:<Icon id="layouts"   size={15}/>, section:"Content" },
+  { id:"layouts",   label:"Layouts",           icon:<Icon id="layouts"   size={15}/> },
   { id:"samples",   label:"Sample Outputs",    icon:<Icon id="samples"   size={15}/> },
-  { id:"feedback",  label:"Feedback",          icon:<Icon id="feedback"  size={15}/> },
-  { id:"areas",     label:"Service Areas",     icon:<Icon id="areas"     size={15}/>, section:"Operations" },
+  { id:"feedback",  label:"Feedback",          icon:<Icon id="feedback"  size={15}/>, section:"Operations" },
+  { id:"areas",     label:"Service Areas",     icon:<Icon id="areas"     size={15}/> },
   { id:"blocked",   label:"Blocked Schedules", icon:<Icon id="blocked"   size={15}/> },
   { id:"reports",   label:"Reports",           icon:<Icon id="reports"   size={15}/> },
-  { id:"terms",     label:"Terms & Conditions",icon:<Icon id="terms"     size={15}/>, section:"Admin" },
+  { id:"terms",     label:"Terms & Conditions",icon:<Icon id="terms"     size={15}/>, section:"Administration" },
   { id:"accounts",  label:"Admin Accounts",    icon:<Icon id="accounts"  size={15}/> },
   { id:"settings",  label:"Settings",          icon:<Icon id="settings"  size={15}/> },
 ];
@@ -373,7 +373,7 @@ export default function AdminBookingsPage({ onNavigate }: { onNavigate: (page: s
           return (
             <div key={item.id}>
               {item.section && <div style={{ padding:"0.75rem 1.25rem 0.35rem", fontFamily:"'Space Mono',monospace", fontSize:"0.38rem", letterSpacing:"0.16em", color:"rgba(240,236,227,0.2)" }}>{item.section.toUpperCase()}</div>}
-              <button onClick={() => { setActiveNav(item.id); setSidebarOpen(false); if (item.id==="dashboard") onNavigate("admin-dashboard"); if (item.id==="calendar") onNavigate("admin-calendar"); if (item.id==="packages") onNavigate("admin-packages"); }}
+              <button onClick={() => { setActiveNav(item.id); setSidebarOpen(false); onNavigate(`admin-${item.id}`); }}
                 style={{ width:"100%", display:"flex", alignItems:"center", gap:"0.65rem", padding:"0.58rem 1.25rem", background:active ? "rgba(240,236,227,0.07)" : "transparent", border:"none", borderLeft:active ? "2px solid rgba(240,236,227,0.5)" : "2px solid transparent", color:active ? "rgba(240,236,227,0.9)" : "rgba(240,236,227,0.38)", cursor:"pointer", textAlign:"left" as const, transition:"all 0.15s" }}
                 onMouseEnter={e => { if (!active) { e.currentTarget.style.background="rgba(255,255,255,0.03)"; e.currentTarget.style.color="rgba(240,236,227,0.65)"; }}}
                 onMouseLeave={e => { if (!active) { e.currentTarget.style.background="transparent"; e.currentTarget.style.color="rgba(240,236,227,0.38)"; }}}>

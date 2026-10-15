@@ -41,10 +41,9 @@ const MONTHLY_DATA = [
 ];
 
 const STATS = [
-  { label: "Bookings Today",    value: "12",     icon: "calendar",  delta: "+3 from yesterday",  positive: true },
+  { label: "Total Bookings",    value: "74",     icon: "calendar",  delta: "+12 this month",      positive: true },
   { label: "Pending Requests",  value: "5",      icon: "clock",     delta: "2 new today",        positive: false },
   { label: "Upcoming Events",   value: "8",      icon: "star",      delta: "Next: Oct 15",       positive: true },
-  { label: "Confirmed Events",  value: "15",     icon: "check",     delta: "+5 this week",       positive: true },
   { label: "Estimated Revenue", value: "₱42,500", icon: "currency", delta: "+₱8,500 vs last mo", positive: true },
 ];
 
@@ -52,7 +51,6 @@ const QUICK_ACTIONS = [
   { label: "NEW BOOKING",  icon: "plus",    color: "#f0ece3" },
   { label: "BLOCK DATE",   icon: "ban",     color: "rgba(255,90,70,0.85)" },
   { label: "ADD PACKAGE",  icon: "package", color: "rgba(100,180,255,0.85)" },
-  { label: "ADD LAYOUT",   icon: "layout",  color: "rgba(100,210,130,0.85)" },
 ];
 
 /* ══════════════════════════════════════════
@@ -123,15 +121,15 @@ const NAV_ITEMS: NavItem[] = [
   { id:"dashboard",  label:"Dashboard",         icon:<Icon id="dashboard"  size={15}/>, section:"Main" },
   { id:"bookings",   label:"Bookings",           icon:<Icon id="bookings"   size={15}/> },
   { id:"calendar",   label:"Calendar",           icon:<Icon id="calendar"   size={15}/> },
-  { id:"packages",   label:"Packages",           icon:<Icon id="packages"   size={15}/> },
+  { id:"packages",   label:"Packages",           icon:<Icon id="packages"   size={15}/>, section:"Services" },
   { id:"addons",     label:"Add-ons",            icon:<Icon id="addons"     size={15}/> },
-  { id:"layouts",    label:"Layouts",            icon:<Icon id="layouts"    size={15}/>, section:"Content" },
+  { id:"layouts",    label:"Layouts",            icon:<Icon id="layouts"    size={15}/> },
   { id:"samples",    label:"Sample Outputs",     icon:<Icon id="samples"    size={15}/> },
-  { id:"feedback",   label:"Feedback",           icon:<Icon id="feedback"   size={15}/> },
-  { id:"areas",      label:"Service Areas",      icon:<Icon id="areas"      size={15}/>, section:"Operations" },
+  { id:"feedback",   label:"Feedback",           icon:<Icon id="feedback"   size={15}/>, section:"Operations" },
+  { id:"areas",      label:"Service Areas",      icon:<Icon id="areas"      size={15}/> },
   { id:"blocked",    label:"Blocked Schedules",  icon:<Icon id="blocked"    size={15}/> },
   { id:"reports",    label:"Reports",            icon:<Icon id="reports"    size={15}/> },
-  { id:"terms",      label:"Terms & Conditions", icon:<Icon id="terms"      size={15}/>, section:"Admin" },
+  { id:"terms",      label:"Terms & Conditions", icon:<Icon id="terms"      size={15}/>, section:"Administration" },
   { id:"accounts",   label:"Admin Accounts",     icon:<Icon id="accounts"   size={15}/> },
   { id:"settings",   label:"Settings",           icon:<Icon id="settings"   size={15}/> },
 ];
@@ -319,7 +317,7 @@ export default function AdminDashboardPage({ onNavigate }: { onNavigate: (page: 
                 </div>
               )}
               <button
-                onClick={() => { setActiveNav(item.id); setSidebarOpen(false); if (item.id === "bookings") onNavigate("admin-bookings"); if (item.id === "calendar") onNavigate("admin-calendar"); if (item.id === "packages") onNavigate("admin-packages"); }}
+                onClick={() => { setActiveNav(item.id); setSidebarOpen(false); onNavigate(`admin-${item.id}`); }}
                 style={{
                   width:"100%",
                   display:"flex",
@@ -524,13 +522,20 @@ export default function AdminDashboardPage({ onNavigate }: { onNavigate: (page: 
               <h1 style={{ fontFamily:"'Anton',sans-serif", fontSize:"clamp(1.6rem,3vw,2.4rem)", letterSpacing:"0.06em", margin:0, lineHeight:1 }}>
                 {greeting}, ADMIN.
               </h1>
+              <p style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.82rem", color:"rgba(240,236,227,0.38)", margin:"0.65rem 0 0" }}>
+                Here&apos;s what&apos;s happening with your photobooth business today.
+              </p>
             </div>
             {/* Quick actions */}
             <div style={{ display:"flex", gap:"0.5rem", flexWrap:"wrap" }}>
               {QUICK_ACTIONS.map(qa => (
                 <button
                   key={qa.label}
-                  onClick={() => qa.label === "NEW BOOKING" && onNavigate("booking")}
+                  onClick={() => {
+                    if (qa.label === "NEW BOOKING") onNavigate("booking");
+                    if (qa.label === "BLOCK DATE") onNavigate("admin-blocked");
+                    if (qa.label === "ADD PACKAGE") onNavigate("admin-packages");
+                  }}
                   style={{
                     display:"flex", alignItems:"center", gap:"0.45rem",
                     padding:"0.5rem 0.9rem",
@@ -556,7 +561,7 @@ export default function AdminDashboardPage({ onNavigate }: { onNavigate: (page: 
           </div>
 
           {/* ── STAT CARDS ── */}
-          <div style={{ display:"grid", gridTemplateColumns:"repeat(5,1fr)", gap:"1px", background:"rgba(255,255,255,0.05)", marginBottom:"1.75rem" }} className="ad-stat-grid">
+          <div style={{ display:"grid", gridTemplateColumns:"repeat(4,1fr)", gap:"1px", background:"rgba(255,255,255,0.05)", marginBottom:"1.75rem" }} className="ad-stat-grid">
             {STATS.map((s, i) => <StatCard key={s.label} stat={s} index={i}/>)}
           </div>
 

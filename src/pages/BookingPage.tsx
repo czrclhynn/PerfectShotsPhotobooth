@@ -1,5 +1,7 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import logoImg from "@/imports/image-2.png";
+import promoImg from "@/imports/image-1.png";
+import { loadAdminData } from "@/data/adminData";
 
 /* ══════════════════════════════════════════
    CONSTANTS
@@ -23,6 +25,25 @@ const BOOKED_DATES = new Set([
   "2026-10-04","2026-10-11","2026-10-18","2026-10-25",
   "2026-11-01","2026-11-08",
 ]);
+
+function getManagedBlocks() {
+  return loadAdminData().blocked;
+}
+
+function isDateFullyBlocked(date: string) {
+  return getManagedBlocks().some((block) => block.date === date && block.allDay);
+}
+
+function hasBlockedTime(date: string | null, startHour: number | null, endHour: number | null) {
+  if (!date || startHour === null || endHour === null) return false;
+  return getManagedBlocks().some((block) => {
+    if (block.date !== date) return false;
+    if (block.allDay) return true;
+    const start = Number(block.startTime.split(":")[0]) + Number(block.startTime.split(":")[1] || 0) / 60;
+    const end = Number(block.endTime.split(":")[0]) + Number(block.endTime.split(":")[1] || 0) / 60;
+    return startHour < end && endHour > start;
+  });
+}
 
 const HOURS = Array.from({ length: 24 }, (_, i) => ({
   value: i,
@@ -69,6 +90,8 @@ const PACKAGES: Package[] = [
   { id:"strip-mag",         name:"Strip Bookmark Magnet",       price:3500, tag:"",           desc:"Bookmark strip experience upgraded with a magnetic backing.",                      output:"Strip", magnet:true,  img:u("1724861813067-6398fdc681d9") },
   { id:"strip-msg-std",     name:"Strip with Message Non-Magnet", price:3000, tag:"",         desc:"Personalized strips with a custom message from the celebrant, elegantly packed.", output:"Strip", magnet:false, img:u("1758275557598-00d4d4b78ef0") },
   { id:"strip-msg-mag",     name:"Strip with Message Magnet",   price:3500, tag:"BESTSELLER", desc:"Message strips with magnetic finish — everything in one lasting keepsake.",        output:"Strip", magnet:true,  img:u("1758275557663-3f43f43d2a45") },
+  { id:"polaroid-standee",   name:"Polaroid Standee",            price:3800, tag:"NEW",        desc:"Two hours of unlimited shots with high-quality 4R prints in a customized 3×4 Polaroid frame.", output:"Polaroid", magnet:false, img:promoImg },
+  { id:"polaroid-magnet",    name:"Polaroid Standee Magnet",     price:4800, tag:"NEW",        desc:"The magnetic version of the Polaroid Standee package for a lasting event keepsake.", output:"Polaroid", magnet:true, img:promoImg },
 ];
 
 interface AddOn {
@@ -77,11 +100,9 @@ interface AddOn {
   price: number;
 }
 
-const ADDONS: AddOn[] = [
-  { id:"stop-time",        name:"1 Hour Stop Time",          price:600  },
-  { id:"ext-standee",     name:"1 Hour Extension Standee",  price:1000 },
-  { id:"ext-magnet",      name:"1 Hour Extension Magnet",   price:1500 },
-];
+const getAddOns = (): AddOn[] => loadAdminData().addons
+  .filter((item) => item.status === "active")
+  .map(({ id, name, price }) => ({ id, name, price }));
 
 /* ══════════════════════════════════════════
    SHARED BOOKING STATE
@@ -190,7 +211,7 @@ function Calendar({
           );
           const cellDate = new Date(year, month, cell.day);
           const isPast = cellDate < today;
-          const isBooked = BOOKED_DATES.has(cell.key);
+          const isBooked = BOOKED_DATES.has(cell.key) || isDateFullyBlocked(cell.key);
           const isSelected = selected === cell.key;
           const isToday = cellDate.getTime() === today.getTime();
           const disabled = isPast || isBooked;
@@ -471,8 +492,9 @@ function Step01({
   const [calYear, setCalYear] = useState(now.getFullYear());
   const [calMonth, setCalMonth] = useState(now.getMonth());
 
-  const isBooked = data.selectedDate ? BOOKED_DATES.has(data.selectedDate) : false;
-  const isAvailable = !!data.selectedDate && !isBooked;
+  const isBooked = data.selectedDate ? BOOKED_DATES.has(data.selectedDate) || isDateFullyBlocked(data.selectedDate) : false;
+  const timeBlocked = hasBlockedTime(data.selectedDate, data.startHour, data.endHour);
+  const isAvailable = !!data.selectedDate && !isBooked && !timeBlocked;
 
   const totalHours = useMemo(() => {
     if (data.startHour === null || data.endHour === null) return null;
@@ -480,7 +502,7 @@ function Step01({
     return d > 0 ? d : null;
   }, [data.startHour, data.endHour]);
 
-  const canContinue = !!(data.selectedDate && !isBooked && totalHours !== null && totalHours > 0);
+  const canContinue = !!(data.selectedDate && !isBooked && !timeBlocked && totalHours !== null && totalHours > 0);
 
   const displayDate = data.selectedDate ? formatDateDisplay(data.selectedDate) : null;
 
@@ -567,6 +589,12 @@ function Step01({
           <div style={{ display:"flex", alignItems:"center", gap:"0.5rem", marginBottom:"1rem", padding:"0.6rem 0.85rem", border:"1px solid rgba(255,100,80,0.22)", background:"rgba(255,100,80,0.04)" }}>
             <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="rgba(255,100,80,0.7)" strokeWidth="1.5"><circle cx="6" cy="6" r="5"/><line x1="6" y1="4" x2="6" y2="6"/><line x1="6" y1="8.5" x2="6.01" y2="8.5" strokeWidth="2"/></svg>
             <span style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.44rem", letterSpacing:"0.1em", color:"rgba(255,100,80,0.7)" }}>END TIME MUST BE AFTER START TIME</span>
+          </div>
+        )}
+
+        {timeBlocked && (
+          <div style={{ display:"flex", alignItems:"center", gap:"0.5rem", marginBottom:"1rem", padding:"0.6rem 0.85rem", border:"1px solid rgba(255,100,80,0.22)", background:"rgba(255,100,80,0.04)" }}>
+            <span style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.44rem", letterSpacing:"0.1em", color:"rgba(255,100,80,0.7)" }}>THIS TIME RANGE IS BLOCKED BY PERFECT SHOTS</span>
           </div>
         )}
 
@@ -1111,7 +1139,7 @@ function AddOnRow({ addon, checked, onToggle }: { addon: AddOn; checked: boolean
 function PriceSummary({ data }: { data: BookingData }) {
   const pkg = PACKAGES.find(p => p.id === data.packageId);
   const addOnTotal = data.addOns.reduce((sum, id) => {
-    const a = ADDONS.find(a => a.id === id);
+    const a = getAddOns().find(a => a.id === id);
     return sum + (a ? a.price : 0);
   }, 0);
   const total = (pkg?.price ?? 0) + addOnTotal;
@@ -1144,7 +1172,7 @@ function PriceSummary({ data }: { data: BookingData }) {
           <div style={{ fontFamily:"'DM Sans',sans-serif", fontSize:"0.8rem", color:"rgba(255,255,255,0.2)" }}>None selected</div>
         ) : (
           data.addOns.map(id => {
-            const a = ADDONS.find(a => a.id === id);
+            const a = getAddOns().find(a => a.id === id);
             if (!a) return null;
             return (
               <div key={id} style={{ display:"flex", justifyContent:"space-between", alignItems:"center", marginBottom:"0.35rem" }}>
@@ -1190,6 +1218,7 @@ function Step04({
   data, onUpdate, onBack, onContinue,
 }: { data: BookingData; onUpdate: (d: Partial<BookingData>) => void; onBack: () => void; onContinue: () => void }) {
   const [submitted, setSubmitted] = useState(false);
+  const addons = getAddOns();
   const canContinue = !!data.packageId;
 
   function toggleAddon(id: string) {
@@ -1245,7 +1274,7 @@ function Step04({
             <div style={{ fontFamily:"'Anton',sans-serif", fontSize:"1.4rem", letterSpacing:"0.04em" }}>ADD-ONS</div>
             <span style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.46rem", letterSpacing:"0.12em", color:"rgba(255,255,255,0.3)" }}>OPTIONAL</span>
           </div>
-          {ADDONS.map(addon => (
+          {addons.map(addon => (
             <AddOnRow
               key={addon.id}
               addon={addon}
@@ -1620,6 +1649,10 @@ type TransportStatus = "free" | "paid" | "unknown" | "none";
 function detectTransport(address: string): TransportStatus {
   if (!address.trim()) return "none";
   const lower = address.toLowerCase();
+  const managedMatch = loadAdminData().areas
+    .filter((area) => area.status === "active")
+    .find((area) => lower.includes(area.city.toLowerCase()) && (!area.area || lower.includes(area.area.toLowerCase())));
+  if (managedMatch) return managedMatch.fee > 0 ? "paid" : "free";
   const isFree = FREE_AREAS.some(a => lower.includes(a.toLowerCase()));
   if (isFree) return "free";
   const isPaid = PAID_AREAS.some(a => lower.includes(a.toLowerCase()));
@@ -1955,7 +1988,7 @@ function BookingConfirmation({ data, onHome, onCheckStatus }: { data: BookingDat
   const [copied, setCopied] = useState(false);
   const ref = genRef(data.selectedDate);
   const pkg = PACKAGES.find(p => p.id === data.packageId);
-  const addOnTotal = data.addOns.reduce((s, id) => { const a = ADDONS.find(a => a.id === id); return s + (a?.price ?? 0); }, 0);
+  const addOnTotal = data.addOns.reduce((s, id) => { const a = getAddOns().find(a => a.id === id); return s + (a?.price ?? 0); }, 0);
   const total = (pkg?.price ?? 0) + addOnTotal;
   const transportStatus = detectTransport(data.eventAddress);
   const schedDate = data.selectedDate ? formatDateDisplay(data.selectedDate) : null;
@@ -2177,7 +2210,7 @@ function Step07({
   const [done, setDone] = useState(false);
 
   const pkg = PACKAGES.find(p => p.id === data.packageId);
-  const addOnItems = data.addOns.map(id => ADDONS.find(a => a.id === id)).filter(Boolean) as AddOn[];
+  const addOnItems = data.addOns.map(id => getAddOns().find(a => a.id === id)).filter(Boolean) as AddOn[];
   const addOnTotal = addOnItems.reduce((s, a) => s + a.price, 0);
   const total = (pkg?.price ?? 0) + addOnTotal;
   const transportStatus = detectTransport(data.eventAddress);
@@ -2288,6 +2321,10 @@ function Step07({
 
         {/* terms */}
         <div style={{ marginTop:"0.5rem" }}>
+          <details style={{ marginBottom:"1rem", border:"1px solid rgba(255,255,255,0.08)", padding:"0.85rem 1rem", color:"rgba(255,255,255,0.48)", fontSize:"0.78rem", lineHeight:1.7, whiteSpace:"pre-line" }}>
+            <summary style={{ cursor:"pointer", color:"rgba(255,255,255,0.75)", fontFamily:"'Barlow Condensed',sans-serif", fontWeight:700, letterSpacing:"0.08em" }}>READ TERMS &amp; CONDITIONS</summary>
+            <div style={{ marginTop:"0.85rem" }}>{loadAdminData().terms}</div>
+          </details>
           <button
             onClick={() => setAgreed(a => !a)}
             style={{ width:"100%", background:"none", border:"none", padding:0, cursor:"pointer", display:"flex", alignItems:"flex-start", gap:"0.75rem", textAlign:"left" }}

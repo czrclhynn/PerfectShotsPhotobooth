@@ -15,8 +15,9 @@ import AdminBookingDetailPage from "@/pages/AdminBookingDetailPage";
 import AdminBookingsPage from "@/pages/AdminBookingsPage";
 import AdminCalendarPage from "@/pages/AdminCalendarPage";
 import AdminPackagesPage from "@/pages/AdminPackagesPage";
+import AdminWorkspacePage, { AdminSection } from "@/pages/AdminWorkspacePage";
 
-type Page = "home" | "packages" | "layouts" | "samples" | "how-it-works" | "booking" | "booking-status" | "feedback" | "faq" | "admin" | "admin-dashboard" | "admin-booking-detail" | "admin-bookings" | "admin-calendar" | "admin-packages";
+type Page = "home" | "packages" | "layouts" | "samples" | "how-it-works" | "booking" | "booking-status" | "feedback" | "faq" | "admin" | "admin-dashboard" | "admin-booking-detail" | "admin-bookings" | "admin-calendar" | "admin-packages" | `admin-${AdminSection}`;
 
 /* ─── Unsplash image helper ─── */
 const u = (id: string, w = 800, h = 600) =>
@@ -44,6 +45,8 @@ const PACKAGES = [
   { name: "Strip Bookmark Magnet",        price: "₱3,500", tag: "",           desc: "Bookmark strip experience upgraded with magnetic backing.", img: IMGS.group },
   { name: "Strip w/ Message Non-Magnet", price: "₱3,000", tag: "",           desc: "Personalized strips with a custom message from the celebrant, elegantly packed.", img: IMGS.party1 },
   { name: "Strip w/ Message Magnet",      price: "₱3,500", tag: "BESTSELLER", desc: "Message strips with magnetic finish — everything in one lasting keepsake.", img: IMGS.party2 },
+  { name: "Polaroid Standee",             price: "₱3,800", tag: "NEW",        desc: "Two hours of unlimited shots with a customized 3×4 Polaroid frame.", img: promoImg },
+  { name: "Polaroid Standee Magnet",      price: "₱4,800", tag: "NEW",        desc: "The magnetic version of the Polaroid Standee package.", img: promoImg },
 ];
 
 const FREE_AREAS = [
@@ -159,6 +162,12 @@ export default function App() {
   if (page === "admin-bookings")       return <AdminBookingsPage        onNavigate={(p) => setPage(p as Page)}/>;
   if (page === "admin-calendar")       return <AdminCalendarPage        onNavigate={(p) => setPage(p as Page)}/>;
   if (page === "admin-packages")       return <AdminPackagesPage        onNavigate={(p) => setPage(p as Page)}/>;
+  if (page.startsWith("admin-")) {
+    const section = page.replace("admin-", "") as AdminSection;
+    if (["addons","layouts","samples","feedback","areas","blocked","reports","terms","accounts","settings"].includes(section)) {
+      return <AdminWorkspacePage section={section} onNavigate={(p) => setPage(p as Page)}/>;
+    }
+  }
 
 
   const filtered = filter === "All" ? GALLERY : GALLERY.filter(g => g.cat === filter);

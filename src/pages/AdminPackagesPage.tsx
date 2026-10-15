@@ -1,8 +1,9 @@
 import { useState } from "react";
 import logoImg from "@/imports/image-2.png";
+import promoImg from "@/imports/image-1.png";
 
 /* ── types ── */
-type PkgStatus = "active" | "inactive";
+type PkgStatus = "active" | "inactive" | "archived";
 type NavItem = { id: string; label: string; icon: React.ReactNode; section?: string };
 
 interface Package {
@@ -21,6 +22,8 @@ const INITIAL_PACKAGES: Package[] = [
   { id:"4", name:"Strip Bookmark Magnet",         description:"Photo strip bookmarks that double as magnets — the best of both worlds. Stylish, functional, and memorable.",                       price:3500, status:"active",   imageUrl:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop" },
   { id:"5", name:"Strip with Message Non-Magnet", description:"Photo strips featuring a personalized message. Great for weddings and special milestones where words matter as much as pictures.",   price:3000, status:"active",   imageUrl:"https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=400&h=300&fit=crop" },
   { id:"6", name:"Strip with Message Magnet",     description:"Our premium package — photo strips with your personalized message, finished as magnets. The most popular choice for weddings.",      price:3500, status:"active",   imageUrl:"https://images.unsplash.com/photo-1537655460284-e7a32f31e8b9?w=400&h=300&fit=crop" },
+  { id:"7", name:"Polaroid Standee", description:"2 hours unlimited shots, 3×4 Polaroid frame, 2 shots per session, high-quality non-fade and waterproof 4R prints, free customized layout, and 5 pcs ref magnet.", price:3800, status:"active", imageUrl:promoImg },
+  { id:"8", name:"Polaroid Standee Magnet", description:"Magnetic version of the Polaroid Standee package with two hours of unlimited shots and customized layout.", price:4800, status:"active", imageUrl:promoImg },
 ];
 
 /* ── Icon ── */
@@ -60,15 +63,15 @@ const NAV_ITEMS: NavItem[] = [
   { id:"dashboard", label:"Dashboard",         icon:<Icon id="dashboard" size={15}/>, section:"Main" },
   { id:"bookings",  label:"Bookings",          icon:<Icon id="bookings"  size={15}/> },
   { id:"calendar",  label:"Calendar",          icon:<Icon id="calendar"  size={15}/> },
-  { id:"packages",  label:"Packages",          icon:<Icon id="packages"  size={15}/> },
+  { id:"packages",  label:"Packages",          icon:<Icon id="packages"  size={15}/>, section:"Services" },
   { id:"addons",    label:"Add-ons",           icon:<Icon id="addons"    size={15}/> },
-  { id:"layouts",   label:"Layouts",           icon:<Icon id="layouts"   size={15}/>, section:"Content" },
+  { id:"layouts",   label:"Layouts",           icon:<Icon id="layouts"   size={15}/> },
   { id:"samples",   label:"Sample Outputs",    icon:<Icon id="samples"   size={15}/> },
-  { id:"feedback",  label:"Feedback",          icon:<Icon id="feedback"  size={15}/> },
-  { id:"areas",     label:"Service Areas",     icon:<Icon id="areas"     size={15}/>, section:"Operations" },
+  { id:"feedback",  label:"Feedback",          icon:<Icon id="feedback"  size={15}/>, section:"Operations" },
+  { id:"areas",     label:"Service Areas",     icon:<Icon id="areas"     size={15}/> },
   { id:"blocked",   label:"Blocked Schedules", icon:<Icon id="blocked"   size={15}/> },
   { id:"reports",   label:"Reports",           icon:<Icon id="reports"   size={15}/> },
-  { id:"terms",     label:"Terms & Conditions",icon:<Icon id="terms"     size={15}/>, section:"Admin" },
+  { id:"terms",     label:"Terms & Conditions",icon:<Icon id="terms"     size={15}/>, section:"Administration" },
   { id:"accounts",  label:"Admin Accounts",    icon:<Icon id="accounts"  size={15}/> },
   { id:"settings",  label:"Settings",          icon:<Icon id="settings"  size={15}/> },
 ];
@@ -269,8 +272,8 @@ export default function AdminPackagesPage({ onNavigate }: { onNavigate: (page: s
   }
 
   function deletePkg(id: string) {
-    setPackages(p => p.filter(x => x.id !== id));
-    showToast("Package deleted.");
+    setPackages(p => p.map(x => x.id === id ? { ...x, status:"archived" } : x));
+    showToast("Package archived.");
     setConfirm(null);
   }
 
@@ -292,7 +295,7 @@ export default function AdminPackagesPage({ onNavigate }: { onNavigate: (page: s
           return (
             <div key={item.id}>
               {item.section && <div style={{ padding:"0.75rem 1.25rem 0.35rem", fontFamily:"'Space Mono',monospace", fontSize:"0.38rem", letterSpacing:"0.16em", color:"rgba(240,236,227,0.2)" }}>{item.section.toUpperCase()}</div>}
-              <button onClick={() => { setActiveNav(item.id); setSidebarOpen(false); if(item.id==="dashboard")onNavigate("admin-dashboard"); if(item.id==="bookings")onNavigate("admin-bookings"); if(item.id==="calendar")onNavigate("admin-calendar"); }}
+              <button onClick={() => { setActiveNav(item.id); setSidebarOpen(false); onNavigate(`admin-${item.id}`); }}
                 style={{ width:"100%", display:"flex", alignItems:"center", gap:"0.65rem", padding:"0.58rem 1.25rem", background:active?"rgba(240,236,227,0.07)":"transparent", border:"none", borderLeft:active?"2px solid rgba(240,236,227,0.5)":"2px solid transparent", color:active?"rgba(240,236,227,0.9)":"rgba(240,236,227,0.38)", cursor:"pointer", textAlign:"left" as const, transition:"all 0.15s" }}
                 onMouseEnter={e=>{if(!active){e.currentTarget.style.background="rgba(255,255,255,0.03)";e.currentTarget.style.color="rgba(240,236,227,0.65)";}}} onMouseLeave={e=>{if(!active){e.currentTarget.style.background="transparent";e.currentTarget.style.color="rgba(240,236,227,0.38)";}}}
               >
@@ -420,26 +423,14 @@ export default function AdminPackagesPage({ onNavigate }: { onNavigate: (page: s
                       </td>
                       {/* actions */}
                       <td style={{ padding:"0.85rem 1rem", whiteSpace:"nowrap" }}>
-                        <div style={{ display:"flex", gap:"0.4rem" }}>
-                          {/* EDIT */}
-                          <button onClick={()=>setModalPkg(pkg)} style={{ display:"flex", alignItems:"center", gap:"0.3rem", padding:"0.35rem 0.7rem", background:"rgba(100,180,255,0.06)", border:"1px solid rgba(100,180,255,0.15)", color:"rgba(100,180,255,0.75)", fontFamily:"'Barlow Condensed',sans-serif", fontWeight:700, fontSize:"0.62rem", letterSpacing:"0.14em", cursor:"pointer", borderRadius:0, transition:"all 0.15s" }}
-                            onMouseEnter={e=>{e.currentTarget.style.background="rgba(100,180,255,0.14)";e.currentTarget.style.color="rgba(100,180,255,0.95)";}} onMouseLeave={e=>{e.currentTarget.style.background="rgba(100,180,255,0.06)";e.currentTarget.style.color="rgba(100,180,255,0.75)";}}>
-                            <Icon id="edit" size={11}/> EDIT
-                          </button>
-                          {/* DEACTIVATE / ACTIVATE */}
-                          <button onClick={()=>setConfirm({ msg:pkg.status==="active"?`Deactivate "${pkg.name}"? It will no longer be visible to customers.`:`Activate "${pkg.name}"? It will be visible to customers again.`, onOk:()=>{toggleStatus(pkg.id);showToast(`Package ${pkg.status==="active"?"deactivated":"activated"}.`);setConfirm(null);} })}
-                            style={{ display:"flex", alignItems:"center", gap:"0.3rem", padding:"0.35rem 0.7rem", background:pkg.status==="active"?"rgba(255,200,80,0.06)":"rgba(100,210,130,0.06)", border:`1px solid ${pkg.status==="active"?"rgba(255,200,80,0.18)":"rgba(100,210,130,0.18)"}`, color:pkg.status==="active"?"rgba(255,200,80,0.75)":"rgba(100,210,130,0.75)", fontFamily:"'Barlow Condensed',sans-serif", fontWeight:700, fontSize:"0.62rem", letterSpacing:"0.14em", cursor:"pointer", borderRadius:0, transition:"all 0.15s" }}
-                            onMouseEnter={e=>{e.currentTarget.style.filter="brightness(1.2)";}} onMouseLeave={e=>{e.currentTarget.style.filter="brightness(1)";}}>
-                            <Icon id={pkg.status==="active"?"eye-off":"eye"} size={11} color={pkg.status==="active"?"rgba(255,200,80,0.75)":"rgba(100,210,130,0.75)"}/>
-                            {pkg.status==="active" ? "DEACTIVATE" : "ACTIVATE"}
-                          </button>
-                          {/* DELETE */}
-                          <button onClick={()=>setConfirm({ msg:`Delete "${pkg.name}" permanently? This cannot be undone.`, onOk:()=>deletePkg(pkg.id) })}
-                            style={{ display:"flex", alignItems:"center", gap:"0.3rem", padding:"0.35rem 0.7rem", background:"rgba(255,90,70,0.05)", border:"1px solid rgba(255,90,70,0.15)", color:"rgba(255,90,70,0.65)", fontFamily:"'Barlow Condensed',sans-serif", fontWeight:700, fontSize:"0.62rem", letterSpacing:"0.14em", cursor:"pointer", borderRadius:0, transition:"all 0.15s" }}
-                            onMouseEnter={e=>{e.currentTarget.style.background="rgba(255,90,70,0.12)";e.currentTarget.style.color="rgba(255,90,70,0.95)";}} onMouseLeave={e=>{e.currentTarget.style.background="rgba(255,90,70,0.05)";e.currentTarget.style.color="rgba(255,90,70,0.65)";}}>
-                            <Icon id="trash" size={11}/> DELETE
-                          </button>
-                        </div>
+                        <details style={{ position:"relative" }}>
+                          <summary aria-label={`Actions for ${pkg.name}`} style={{ width:32, height:32, border:"1px solid rgba(255,255,255,0.1)", display:"grid", placeItems:"center", cursor:"pointer", listStyle:"none", color:"rgba(240,236,227,0.55)" }}>•••</summary>
+                          <div style={{ position:"absolute", right:0, top:36, zIndex:20, width:160, padding:5, background:"#25272d", border:"1px solid rgba(255,255,255,0.12)", boxShadow:"0 12px 32px rgba(0,0,0,0.45)", display:"flex", flexDirection:"column", gap:2 }}>
+                            <button onClick={()=>setModalPkg(pkg)} style={{ display:"flex", alignItems:"center", gap:"0.5rem", padding:"0.55rem 0.65rem", background:"transparent", border:"none", color:"rgba(240,236,227,0.72)", fontFamily:"'DM Sans',sans-serif", fontSize:"0.75rem", cursor:"pointer" }}><Icon id="edit" size={12}/> Edit package</button>
+                            <button onClick={()=>setConfirm({ msg:pkg.status==="active"?`Deactivate "${pkg.name}"? It will no longer be visible to customers.`:`Activate "${pkg.name}"? It will be visible to customers again.`, onOk:()=>{toggleStatus(pkg.id);showToast(`Package ${pkg.status==="active"?"deactivated":"activated"}.`);setConfirm(null);} })} style={{ display:"flex", alignItems:"center", gap:"0.5rem", padding:"0.55rem 0.65rem", background:"transparent", border:"none", color:"rgba(240,236,227,0.72)", fontFamily:"'DM Sans',sans-serif", fontSize:"0.75rem", cursor:"pointer" }}><Icon id={pkg.status==="active"?"eye-off":"eye"} size={12}/>{pkg.status==="active" ? "Deactivate" : "Activate"}</button>
+                            <button onClick={()=>setConfirm({ msg:`Archive "${pkg.name}"? Existing bookings will keep their historical package details.`, onOk:()=>deletePkg(pkg.id) })} style={{ display:"flex", alignItems:"center", gap:"0.5rem", padding:"0.55rem 0.65rem", background:"transparent", border:"none", color:"rgba(255,120,100,0.75)", fontFamily:"'DM Sans',sans-serif", fontSize:"0.75rem", cursor:"pointer" }}><Icon id="trash" size={12}/> Archive</button>
+                          </div>
+                        </details>
                       </td>
                     </tr>
                   ))}

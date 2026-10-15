@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import logoImg from "@/imports/image-2.png";
+import promoImg from "@/imports/image-1.png";
 
 /* ─── image helper ─── */
 const u = (id: string, w = 800, h = 600) =>
@@ -28,7 +29,7 @@ interface Package {
   detailImg: string;
   features: string[];
   recommended: string[];
-  outputType: "4R" | "Strip";
+  outputType: "4R" | "Strip" | "Polaroid";
   ismagnet: boolean;
 }
 
@@ -159,6 +160,48 @@ const PACKAGES: Package[] = [
     ],
     recommended: ["Weddings","Debut","Anniversaries","Special Occasions"],
     outputType: "Strip",
+    ismagnet: true,
+  },
+  {
+    id: "polaroid-standee",
+    name: "Polaroid Standee",
+    price: "₱3,800",
+    tag: "NEW",
+    desc: "A 3×4 Polaroid frame package with high-quality 4R prints and a free customized layout.",
+    img: promoImg,
+    detailImg: promoImg,
+    features: [
+      "2 hours unlimited shots",
+      "3×4 Polaroid frame",
+      "2 shots per session",
+      "High-quality 4R prints",
+      "Non-fade and waterproof",
+      "Free customized layout",
+      "Freebies: 5 pcs ref magnet",
+    ],
+    recommended: ["Birthdays","Debut","Weddings","Special Occasions"],
+    outputType: "Polaroid",
+    ismagnet: false,
+  },
+  {
+    id: "polaroid-standee-magnet",
+    name: "Polaroid Standee Magnet",
+    price: "₱4,800",
+    tag: "NEW",
+    desc: "The magnetic version of the Polaroid Standee package for a lasting event keepsake.",
+    img: promoImg,
+    detailImg: promoImg,
+    features: [
+      "2 hours unlimited shots",
+      "3×4 Polaroid frame with magnetic finish",
+      "2 shots per session",
+      "High-quality 4R prints",
+      "Non-fade and waterproof",
+      "Free customized layout",
+      "Freebies: 5 pcs ref magnet",
+    ],
+    recommended: ["Birthdays","Debut","Weddings","Special Occasions"],
+    outputType: "Polaroid",
     ismagnet: true,
   },
 ];

@@ -269,7 +269,6 @@ function GalleryItem({ sample, index, onClick }: { sample: Sample; index: number
         onLoad={() => setLoaded(true)}
         style={{
           width:"100%", height:"100%", objectFit:"cover", display:"block",
-          filter:"brightness(0.82) contrast(1.06)",
           transition:"transform 0.4s, filter 0.3s",
           transform: hovered ? "scale(1.06)" : "scale(1)",
           filter: hovered ? "brightness(0.6) contrast(1.1)" : "brightness(0.82) contrast(1.06)",
