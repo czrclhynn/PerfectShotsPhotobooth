@@ -1,7 +1,11 @@
 import { useState, useMemo, useEffect, useRef } from "react";
 import logoImg from "@/imports/image-2.png";
-import promoImg from "@/imports/image-1.png";
+import packageMessageImg from "../../packages/487941967_9593500980716626_2750301961494698204_n.jpg";
+import packageStripImg from "../../packages/488184941_9593500844049973_2978490226544787085_n.jpg";
+import package4rImg from "../../packages/488246277_9593500790716645_6855577512971705182_n.jpg";
+import packagePolaroidImg from "../../packages/488837375_9593500807383310_3250914262167969876_n.jpg";
 import { loadAdminData } from "@/data/adminData";
+import { SYSTEM_EVENT_TYPES } from "@/data/catalog";
 
 /* ══════════════════════════════════════════
    CONSTANTS
@@ -58,10 +62,7 @@ const CONTACT_METHODS = [
 ] as const;
 type ContactMethod = typeof CONTACT_METHODS[number]["id"];
 
-const EVENT_TYPES = [
-  "Birthday","Debut","Wedding","Graduation",
-  "Christening","Anniversary","Corporate Event","Party","Other",
-] as const;
+const EVENT_TYPES = SYSTEM_EVENT_TYPES;
 type EventType = typeof EVENT_TYPES[number] | "";
 
 const EVENT_ICONS: Record<string, string> = {
@@ -84,14 +85,14 @@ interface Package {
 }
 
 const PACKAGES: Package[] = [
-  { id:"4r-standee",        name:"4R Standee",                  price:2500, tag:"BEST VALUE", desc:"Classic 4R prints in a premium standee holder. Perfect for birthdays and debuts.", output:"4R",    magnet:false, img:u("1758275557764-0fc337d4b747") },
-  { id:"4r-magnet",         name:"4R Magnet",                   price:3500, tag:"POPULAR",    desc:"Your 4R photos turned into keepsake magnets guests will actually keep.",          output:"4R",    magnet:true,  img:u("1596457221755-b96bc3a6df18") },
-  { id:"strip-std",         name:"Strip Bookmark Standee",      price:2500, tag:"",           desc:"Vertical photo strip bookmarks in an elegant standee format.",                    output:"Strip", magnet:false, img:u("1596367437430-ba4c9a7456ac") },
-  { id:"strip-mag",         name:"Strip Bookmark Magnet",       price:3500, tag:"",           desc:"Bookmark strip experience upgraded with a magnetic backing.",                      output:"Strip", magnet:true,  img:u("1724861813067-6398fdc681d9") },
-  { id:"strip-msg-std",     name:"Strip with Message Non-Magnet", price:3000, tag:"",         desc:"Personalized strips with a custom message from the celebrant, elegantly packed.", output:"Strip", magnet:false, img:u("1758275557598-00d4d4b78ef0") },
-  { id:"strip-msg-mag",     name:"Strip with Message Magnet",   price:3500, tag:"BESTSELLER", desc:"Message strips with magnetic finish — everything in one lasting keepsake.",        output:"Strip", magnet:true,  img:u("1758275557663-3f43f43d2a45") },
-  { id:"polaroid-standee",   name:"Polaroid Standee",            price:3800, tag:"NEW",        desc:"Two hours of unlimited shots with high-quality 4R prints in a customized 3×4 Polaroid frame.", output:"Polaroid", magnet:false, img:promoImg },
-  { id:"polaroid-magnet",    name:"Polaroid Standee Magnet",     price:4800, tag:"NEW",        desc:"The magnetic version of the Polaroid Standee package for a lasting event keepsake.", output:"Polaroid", magnet:true, img:promoImg },
+  { id:"4r-standee",        name:"4R Standee",                  price:2500, tag:"BEST VALUE", desc:"Classic 4R prints in a premium standee holder. Perfect for birthdays and debuts.", output:"4R",    magnet:false, img:package4rImg },
+  { id:"4r-magnet",         name:"4R Magnet",                   price:3500, tag:"POPULAR",    desc:"Your 4R photos turned into keepsake magnets guests will actually keep.",          output:"4R",    magnet:true,  img:package4rImg },
+  { id:"strip-std",         name:"Strip Bookmark Standee",      price:2500, tag:"",           desc:"Vertical photo strip bookmarks in an elegant standee format.",                    output:"Strip", magnet:false, img:packageStripImg },
+  { id:"strip-mag",         name:"Strip Bookmark Magnet",       price:3500, tag:"",           desc:"Bookmark strip experience upgraded with a magnetic backing.",                      output:"Strip", magnet:true,  img:packageStripImg },
+  { id:"strip-msg-std",     name:"Strip with Message Non-Magnet", price:3000, tag:"",         desc:"Personalized strips with a custom message from the celebrant, elegantly packed.", output:"Strip", magnet:false, img:packageMessageImg },
+  { id:"strip-msg-mag",     name:"Strip with Message Magnet",   price:3500, tag:"BESTSELLER", desc:"Message strips with magnetic finish — everything in one lasting keepsake.",        output:"Strip", magnet:true,  img:packageMessageImg },
+  { id:"polaroid-standee",   name:"Polaroid Standee",            price:3800, tag:"NEW",        desc:"Two hours of unlimited shots with high-quality 4R prints in a customized 3×4 Polaroid frame.", output:"Polaroid", magnet:false, img:packagePolaroidImg },
+  { id:"polaroid-magnet",    name:"Polaroid Standee Magnet",     price:4800, tag:"NEW",        desc:"The magnetic version of the Polaroid Standee package for a lasting event keepsake.", output:"Polaroid", magnet:true, img:packagePolaroidImg },
 ];
 
 interface AddOn {

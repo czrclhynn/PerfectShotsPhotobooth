@@ -1,6 +1,9 @@
 import { useState } from "react";
 import logoImg from "@/imports/image-2.png";
-import promoImg from "@/imports/image-1.png";
+import packageMessageImg from "../../packages/487941967_9593500980716626_2750301961494698204_n.jpg";
+import packageStripImg from "../../packages/488184941_9593500844049973_2978490226544787085_n.jpg";
+import package4rImg from "../../packages/488246277_9593500790716645_6855577512971705182_n.jpg";
+import packagePolaroidImg from "../../packages/488837375_9593500807383310_3250914262167969876_n.jpg";
 
 /* ── types ── */
 type PkgStatus = "active" | "inactive" | "archived";
@@ -16,14 +19,14 @@ interface Package {
 }
 
 const INITIAL_PACKAGES: Package[] = [
-  { id:"1", name:"4R Standee",                   description:"Classic 4R prints beautifully presented in a premium standee holder. Perfect for birthdays, debuts, and intimate gatherings.",       price:2500, status:"active",   imageUrl:"https://images.unsplash.com/photo-1516223725307-6f76b9ec8742?w=400&h=300&fit=crop" },
-  { id:"2", name:"4R Magnet",                    description:"Your favorite 4R photos transformed into keepsake magnets that guests will actually keep and display long after the event.",         price:3500, status:"active",   imageUrl:"https://images.unsplash.com/photo-1556742208-999815fca738?w=400&h=300&fit=crop" },
-  { id:"3", name:"Strip Bookmark Standee",        description:"Vertical photo strip bookmarks in an elegant standee format. A timeless and practical souvenir guests will love.",                   price:2500, status:"active",   imageUrl:"https://images.unsplash.com/photo-1501854140801-50d01698950b?w=400&h=300&fit=crop" },
-  { id:"4", name:"Strip Bookmark Magnet",         description:"Photo strip bookmarks that double as magnets — the best of both worlds. Stylish, functional, and memorable.",                       price:3500, status:"active",   imageUrl:"https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=300&fit=crop" },
-  { id:"5", name:"Strip with Message Non-Magnet", description:"Photo strips featuring a personalized message. Great for weddings and special milestones where words matter as much as pictures.",   price:3000, status:"active",   imageUrl:"https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=400&h=300&fit=crop" },
-  { id:"6", name:"Strip with Message Magnet",     description:"Our premium package — photo strips with your personalized message, finished as magnets. The most popular choice for weddings.",      price:3500, status:"active",   imageUrl:"https://images.unsplash.com/photo-1537655460284-e7a32f31e8b9?w=400&h=300&fit=crop" },
-  { id:"7", name:"Polaroid Standee", description:"2 hours unlimited shots, 3×4 Polaroid frame, 2 shots per session, high-quality non-fade and waterproof 4R prints, free customized layout, and 5 pcs ref magnet.", price:3800, status:"active", imageUrl:promoImg },
-  { id:"8", name:"Polaroid Standee Magnet", description:"Magnetic version of the Polaroid Standee package with two hours of unlimited shots and customized layout.", price:4800, status:"active", imageUrl:promoImg },
+  { id:"1", name:"4R Standee",                   description:"Classic 4R prints beautifully presented in a premium standee holder. Perfect for birthdays, debuts, and intimate gatherings.",       price:2500, status:"active",   imageUrl:package4rImg },
+  { id:"2", name:"4R Magnet",                    description:"Your favorite 4R photos transformed into keepsake magnets that guests will actually keep and display long after the event.",         price:3500, status:"active",   imageUrl:package4rImg },
+  { id:"3", name:"Strip Bookmark Standee",        description:"Vertical photo strip bookmarks in an elegant standee format. A timeless and practical souvenir guests will love.",                   price:2500, status:"active",   imageUrl:packageStripImg },
+  { id:"4", name:"Strip Bookmark Magnet",         description:"Photo strip bookmarks that double as magnets — the best of both worlds. Stylish, functional, and memorable.",                       price:3500, status:"active",   imageUrl:packageStripImg },
+  { id:"5", name:"Strip with Message Non-Magnet", description:"Photo strips featuring a personalized message. Great for weddings and special milestones where words matter as much as pictures.",   price:3000, status:"active",   imageUrl:packageMessageImg },
+  { id:"6", name:"Strip with Message Magnet",     description:"Our premium package — photo strips with your personalized message, finished as magnets. The most popular choice for weddings.",      price:3500, status:"active",   imageUrl:packageMessageImg },
+  { id:"7", name:"Polaroid Standee", description:"2 hours unlimited shots, 3×4 Polaroid frame, 2 shots per session, high-quality non-fade and waterproof 4R prints, free customized layout, and 5 pcs ref magnet.", price:3800, status:"active", imageUrl:packagePolaroidImg },
+  { id:"8", name:"Polaroid Standee Magnet", description:"Magnetic version of the Polaroid Standee package with two hours of unlimited shots and customized layout.", price:4800, status:"active", imageUrl:packagePolaroidImg },
 ];
 
 /* ── Icon ── */

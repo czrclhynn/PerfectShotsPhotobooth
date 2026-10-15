@@ -1,6 +1,10 @@
 import { useState } from "react";
 import logoImg from "@/imports/image-2.png";
 import promoImg from "@/imports/image-1.png";
+import packageMessageImg from "../packages/487941967_9593500980716626_2750301961494698204_n.jpg";
+import packageStripImg from "../packages/488184941_9593500844049973_2978490226544787085_n.jpg";
+import package4rImg from "../packages/488246277_9593500790716645_6855577512971705182_n.jpg";
+import packagePolaroidImg from "../packages/488837375_9593500807383310_3250914262167969876_n.jpg";
 import PackagesPage from "@/pages/PackagesPage";
 import LayoutsPage from "@/pages/LayoutsPage";
 import SamplesPage from "@/pages/SamplesPage";
@@ -16,6 +20,7 @@ import AdminBookingsPage from "@/pages/AdminBookingsPage";
 import AdminCalendarPage from "@/pages/AdminCalendarPage";
 import AdminPackagesPage from "@/pages/AdminPackagesPage";
 import AdminWorkspacePage, { AdminSection } from "@/pages/AdminWorkspacePage";
+import { loadAdminData } from "@/data/adminData";
 
 type Page = "home" | "packages" | "layouts" | "samples" | "how-it-works" | "booking" | "booking-status" | "feedback" | "faq" | "admin" | "admin-dashboard" | "admin-booking-detail" | "admin-bookings" | "admin-calendar" | "admin-packages" | `admin-${AdminSection}`;
 
@@ -39,14 +44,14 @@ const IMGS = {
 const NAV = ["Home","Packages","Layouts","Samples","How It Works","Feedback","FAQ"];
 
 const PACKAGES = [
-  { name: "4R Standee",                   price: "₱2,500", tag: "BEST VALUE", desc: "Classic 4R prints in a premium standee holder. Perfect for birthdays and debuts.", img: IMGS.party3 },
-  { name: "4R Magnet",                    price: "₱3,500", tag: "POPULAR",    desc: "Your 4R photos turned into keepsake magnets guests will actually keep.", img: IMGS.party4 },
-  { name: "Strip Bookmark Standee",       price: "₱2,500", tag: "",           desc: "Vertical photo strip bookmarks in an elegant standee format.", img: IMGS.friends },
-  { name: "Strip Bookmark Magnet",        price: "₱3,500", tag: "",           desc: "Bookmark strip experience upgraded with magnetic backing.", img: IMGS.group },
-  { name: "Strip w/ Message Non-Magnet", price: "₱3,000", tag: "",           desc: "Personalized strips with a custom message from the celebrant, elegantly packed.", img: IMGS.party1 },
-  { name: "Strip w/ Message Magnet",      price: "₱3,500", tag: "BESTSELLER", desc: "Message strips with magnetic finish — everything in one lasting keepsake.", img: IMGS.party2 },
-  { name: "Polaroid Standee",             price: "₱3,800", tag: "NEW",        desc: "Two hours of unlimited shots with a customized 3×4 Polaroid frame.", img: promoImg },
-  { name: "Polaroid Standee Magnet",      price: "₱4,800", tag: "NEW",        desc: "The magnetic version of the Polaroid Standee package.", img: promoImg },
+  { name: "4R Standee",                   price: "₱2,500", tag: "BEST VALUE", desc: "Classic 4R prints in a premium standee holder. Perfect for birthdays and debuts.", img: package4rImg },
+  { name: "4R Magnet",                    price: "₱3,500", tag: "POPULAR",    desc: "Your 4R photos turned into keepsake magnets guests will actually keep.", img: package4rImg },
+  { name: "Strip Bookmark Standee",       price: "₱2,500", tag: "",           desc: "Vertical photo strip bookmarks in an elegant standee format.", img: packageStripImg },
+  { name: "Strip Bookmark Magnet",        price: "₱3,500", tag: "",           desc: "Bookmark strip experience upgraded with magnetic backing.", img: packageStripImg },
+  { name: "Strip w/ Message Non-Magnet", price: "₱3,000", tag: "",           desc: "Personalized strips with a custom message from the celebrant, elegantly packed.", img: packageMessageImg },
+  { name: "Strip w/ Message Magnet",      price: "₱3,500", tag: "BESTSELLER", desc: "Message strips with magnetic finish — everything in one lasting keepsake.", img: packageMessageImg },
+  { name: "Polaroid Standee",             price: "₱3,800", tag: "NEW",        desc: "Two hours of unlimited shots with a customized 3×4 Polaroid frame.", img: packagePolaroidImg },
+  { name: "Polaroid Standee Magnet",      price: "₱4,800", tag: "NEW",        desc: "The magnetic version of the Polaroid Standee package.", img: packagePolaroidImg },
 ];
 
 const FREE_AREAS = [
@@ -70,18 +75,6 @@ const FAQS = [
   { q: "Is my booking automatically confirmed?", a: "Bookings are confirmed only after our team reviews availability and you've completed the reservation deposit. You'll receive confirmation via Viber or SMS." },
   { q: "Can I reschedule?",                      a: "Rescheduling is allowed subject to availability. Please notify us at least 5 days before the event to avoid rescheduling fees." },
   { q: "How does overtime work?",                a: "Each package includes a standard coverage duration. Overtime is billed at ₱500/hour. Just inform us in advance so we can coordinate." },
-];
-
-const GALLERY = [
-  { img: IMGS.wedding,  cat: "4R",      tall: true },
-  { img: IMGS.party1,   cat: "Strip",   tall: false },
-  { img: IMGS.group,    cat: "4R",      tall: false },
-  { img: IMGS.bride,    cat: "Standee", tall: true },
-  { img: IMGS.couple,   cat: "Magnet",  tall: true },
-  { img: IMGS.party2,   cat: "Strip",   tall: false },
-  { img: IMGS.friends,  cat: "4R",      tall: false },
-  { img: IMGS.party3,   cat: "Standee", tall: false },
-  { img: IMGS.party4,   cat: "Magnet",  tall: false },
 ];
 
 /* ─── Small components ─── */
@@ -170,7 +163,12 @@ export default function App() {
   }
 
 
-  const filtered = filter === "All" ? GALLERY : GALLERY.filter(g => g.cat === filter);
+  const gallery = loadAdminData().samples
+    .filter((sample) => sample.status === "active" && sample.image)
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order)
+    .map((sample) => ({ img: sample.image, cat: sample.packageType || "Perfect Shots" }));
+  const galleryFilters = ["All", ...Array.from(new Set(gallery.map((item) => item.cat)))];
+  const filtered = filter === "All" ? gallery : gallery.filter(g => g.cat === filter);
 
   return (
     <div style={{ background:"#111010", color:"#f0ece3", minHeight:"100vh", overflowX:"hidden" }}>
@@ -492,7 +490,7 @@ export default function App() {
 
           {/* Filters */}
           <div style={{ display:"flex", justifyContent:"center", gap:"0.4rem", marginBottom:"2.5rem", flexWrap:"wrap" }}>
-            {["All","4R","Strip","Magnet","Standee"].map(cat => (
+            {galleryFilters.map(cat => (
               <button key={cat} onClick={() => setFilter(cat)}
                 style={{ fontFamily:"'Barlow Condensed',sans-serif", fontWeight:700, fontSize:"0.8rem", letterSpacing:"0.12em", padding:"0.4rem 1.1rem", border:"1px solid", borderColor: filter===cat ? "#fff" : "rgba(255,255,255,0.18)", background: filter===cat ? "#fff" : "none", color: filter===cat ? "#111" : "rgba(255,255,255,0.55)", cursor:"pointer", transition:"all 0.2s" }}>
                 {cat}
@@ -504,7 +502,7 @@ export default function App() {
           <div style={{ columns:"3 260px", gap:"0.6rem" }}>
             {filtered.map((item, i) => (
               <div key={i} className="gallery-item" style={{ breakInside:"avoid", marginBottom:"0.6rem", position:"relative", border:"1px solid rgba(255,255,255,0.05)", overflow:"hidden" }}>
-                <img src={item.img} alt={`${item.cat} photobooth sample`} style={{ width:"100%", display:"block", filter:"brightness(0.82) contrast(1.05)" }}/>
+                <img src={item.img} alt={`${item.cat} photobooth sample`} style={{ width:"100%", display:"block", objectFit:"contain", filter:"brightness(0.82) contrast(1.05)" }}/>
                 <div style={{ position:"absolute", bottom:0, left:0, right:0, padding:"0.6rem 0.8rem", background:"linear-gradient(to top, rgba(0,0,0,0.85), transparent)" }}>
                   <span style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.52rem", letterSpacing:"0.14em", color:"rgba(255,255,255,0.7)" }}>{item.cat}</span>
                 </div>

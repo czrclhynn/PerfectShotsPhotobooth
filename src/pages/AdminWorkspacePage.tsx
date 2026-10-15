@@ -13,6 +13,7 @@ import {
   makeId,
   saveAdminData,
 } from "@/data/adminData";
+import { SYSTEM_EVENT_TYPES, SYSTEM_PACKAGE_TYPES } from "@/data/catalog";
 
 export type AdminSection =
   | "addons"
@@ -96,7 +97,7 @@ function Field({ label, value, onChange, type = "text", placeholder = "", requir
 }
 
 function SelectField({ label, value, onChange, options }: { label: string; value: string; onChange: (value: string) => void; options: string[] }) {
-  return <label className="aw-field"><span>{label}</span><select value={value} onChange={(e) => onChange(e.target.value)}>{options.map((option) => <option value={option} key={option}>{option}</option>)}</select></label>;
+  return <label className="aw-field"><span>{label}</span><select value={value} onChange={(e) => onChange(e.target.value)}>{options.map((option) => <option value={option} key={option || "uncategorized"}>{option || "Multiple package types"}</option>)}</select></label>;
 }
 
 function TextArea({ label, value, onChange, rows = 4 }: { label: string; value: string; onChange: (value: string) => void; rows?: number }) {
@@ -222,7 +223,7 @@ function AddOnsView({ data, query, edit, update, confirm }: { data: AdminData; q
 }
 
 function MediaView({ kind, data, query, edit, update, confirm }: { kind: "layouts" | "samples"; data: AdminData; query: string; edit: (id: string) => void; update: Commit; confirm: Confirm }) {
-  const items = [...data[kind]].sort((a, b) => a.order - b.order).filter((item) => `${item.name} ${item.category}`.toLowerCase().includes(query.toLowerCase()));
+  const items = [...data[kind]].sort((a, b) => a.order - b.order).filter((item) => `${item.name} ${item.category} ${item.packageType || ""} ${item.eventType || ""}`.toLowerCase().includes(query.toLowerCase()));
   function move(id: string, direction: -1 | 1) {
     const ordered = [...data[kind]].sort((a, b) => a.order - b.order);
     const index = ordered.findIndex((item) => item.id === id);
@@ -232,7 +233,7 @@ function MediaView({ kind, data, query, edit, update, confirm }: { kind: "layout
     update({ ...data, [kind]: ordered.map((item, order) => ({ ...item, order })) }, "Display order updated.");
   }
   if (!items.length) return <EmptyState title={`No ${kind === "samples" ? "sample outputs" : "layouts"} yet`} detail={kind === "samples" ? "Upload real Perfect Shots outputs here. No stock or synthetic defaults have been inserted." : "Upload the real layout assets when they are available in the repository."} action={kind === "samples" ? "Add sample" : "Add layout"} onAction={() => edit("")}/>;
-  return <div className="aw-media-grid">{items.map((item) => <article className="aw-media-card" key={item.id}><div className="aw-media-card__image">{item.image ? <img src={item.image} alt={item.name}/> : <div><Icon name="samples" size={28}/><span>No preview</span></div>}{item.featured && <b>Featured</b>}</div><div className="aw-media-card__body"><div><span>{item.category}</span><h3>{item.name}</h3></div><StatusBadge status={item.status}/><div className="aw-media-card__footer"><div><Button variant="quiet" onClick={() => move(item.id, -1)}><Icon name="arrow-up" size={15}/></Button><Button variant="quiet" onClick={() => move(item.id, 1)}><Icon name="arrow-down" size={15}/></Button></div><RecordActions status={item.status} onEdit={() => edit(item.id)} onToggle={() => update({ ...data, [kind]: data[kind].map((x) => x.id === item.id ? { ...x, status: x.status === "active" ? "inactive" : "active" } : x) }, "Visibility updated.")} onArchive={() => confirm({ title: `Archive ${item.name}?`, detail: "The asset will be hidden without removing its record.", run: () => update({ ...data, [kind]: data[kind].map((x) => x.id === item.id ? { ...x, status: "archived" } : x) }, "Asset archived.") })}/></div></div></article>)}</div>;
+  return <div className="aw-media-grid">{items.map((item) => <article className="aw-media-card" key={item.id}><div className="aw-media-card__image">{item.image ? <img src={item.image} alt={item.name}/> : <div><Icon name="samples" size={28}/><span>No preview</span></div>}{item.featured && <b>Featured</b>}</div><div className="aw-media-card__body"><div><span>{kind === "samples" ? [item.packageType, item.eventType].filter(Boolean).join(" · ") || item.category : item.category}</span><h3>{item.name}</h3></div><StatusBadge status={item.status}/><div className="aw-media-card__footer"><div><Button variant="quiet" onClick={() => move(item.id, -1)}><Icon name="arrow-up" size={15}/></Button><Button variant="quiet" onClick={() => move(item.id, 1)}><Icon name="arrow-down" size={15}/></Button></div><RecordActions status={item.status} onEdit={() => edit(item.id)} onToggle={() => update({ ...data, [kind]: data[kind].map((x) => x.id === item.id ? { ...x, status: x.status === "active" ? "inactive" : "active" } : x) }, "Visibility updated.")} onArchive={() => confirm({ title: `Archive ${item.name}?`, detail: "The asset will be hidden without removing its record.", run: () => update({ ...data, [kind]: data[kind].map((x) => x.id === item.id ? { ...x, status: "archived" } : x) }, "Asset archived.") })}/></div></div></article>)}</div>;
 }
 
 function FeedbackView({ data, update, confirm }: { data: AdminData; update: Commit; confirm: Confirm }) {
@@ -295,8 +296,8 @@ function AddOnEditor({ item, close, save }: { item?: AddOnRecord; close: () => v
 }
 
 function MediaEditor({ label, item, close, save }: { label: "layout" | "sample"; item?: MediaRecord; close: () => void; save: (item: MediaRecord) => void }) {
-  const [form, setForm] = useState<MediaRecord>(item || { id: makeId(label), name: "", category: label === "layout" ? "General" : "4R", image: "", status: "active", featured: false, order: 999 });
-  return <Drawer title={item ? `Edit ${label}` : `New ${label}`} onClose={close}><form className="aw-drawer__form" onSubmit={(e) => { e.preventDefault(); save(form); }}><Field label="Display name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required/><Field label="Category" value={form.category} onChange={(v) => setForm({ ...form, category: v })} required/><SelectField label="Visibility" value={form.status} onChange={(v) => setForm({ ...form, status: v as RecordStatus })} options={["active", "inactive"]}/><ImagePicker value={form.image} onChange={(image) => setForm({ ...form, image })}/><label className="aw-toggle"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })}/><span/><div><strong>Featured</strong><small>Prioritize this item on customer-facing pages.</small></div></label><div className="aw-drawer__actions"><Button onClick={close}>Cancel</Button><Button variant="primary" type="submit" disabled={!form.name.trim() || !form.image}>Save {label}</Button></div></form></Drawer>;
+  const [form, setForm] = useState<MediaRecord>(item || { id: makeId(label), name: "", category: label === "layout" ? "General" : "Repository sample", packageType: label === "sample" ? SYSTEM_PACKAGE_TYPES[0] : "", eventType: "Other", image: "", status: "active", featured: false, order: 999 });
+  return <Drawer title={item ? `Edit ${label}` : `New ${label}`} onClose={close}><form className="aw-drawer__form" onSubmit={(e) => { e.preventDefault(); save(form); }}><Field label="Display name" value={form.name} onChange={(v) => setForm({ ...form, name: v })} required/>{label === "sample" ? <><SelectField label="Package" value={form.packageType || ""} onChange={(v) => setForm({ ...form, packageType: v })} options={["", ...SYSTEM_PACKAGE_TYPES]}/><SelectField label="Event type" value={form.eventType || "Other"} onChange={(v) => setForm({ ...form, eventType: v })} options={[...SYSTEM_EVENT_TYPES]}/></> : <Field label="Category" value={form.category} onChange={(v) => setForm({ ...form, category: v })} required/>}<SelectField label="Visibility" value={form.status} onChange={(v) => setForm({ ...form, status: v as RecordStatus })} options={["active", "inactive"]}/><ImagePicker value={form.image} onChange={(image) => setForm({ ...form, image })}/><label className="aw-toggle"><input type="checkbox" checked={form.featured} onChange={(e) => setForm({ ...form, featured: e.target.checked })}/><span/><div><strong>Featured</strong><small>Prioritize this item on customer-facing pages.</small></div></label><div className="aw-drawer__actions"><Button onClick={close}>Cancel</Button><Button variant="primary" type="submit" disabled={!form.name.trim() || !form.image}>Save {label}</Button></div></form></Drawer>;
 }
 
 function AreaEditor({ item, close, save }: { item?: ServiceAreaRecord; close: () => void; save: (item: ServiceAreaRecord) => void }) {

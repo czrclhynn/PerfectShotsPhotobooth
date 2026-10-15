@@ -1,6 +1,9 @@
 import { useState, useEffect } from "react";
 import logoImg from "@/imports/image-2.png";
-import promoImg from "@/imports/image-1.png";
+import packageMessageImg from "../../packages/487941967_9593500980716626_2750301961494698204_n.jpg";
+import packageStripImg from "../../packages/488184941_9593500844049973_2978490226544787085_n.jpg";
+import package4rImg from "../../packages/488246277_9593500790716645_6855577512971705182_n.jpg";
+import packagePolaroidImg from "../../packages/488837375_9593500807383310_3250914262167969876_n.jpg";
 
 /* ─── image helper ─── */
 const u = (id: string, w = 800, h = 600) =>
@@ -41,8 +44,8 @@ const PACKAGES: Package[] = [
     price: "₱2,500",
     tag: "BEST VALUE",
     desc: "Classic 4R prints housed in an elegant standee frame. Clean, premium, and perfect for any event.",
-    img: IMGS.party3,
-    detailImg: IMGS.wedding,
+    img: package4rImg,
+    detailImg: package4rImg,
     features: [
       "4R-size printed photos (5.4\" × 8.6\")",
       "Customized layout design",
@@ -62,8 +65,8 @@ const PACKAGES: Package[] = [
     price: "₱3,500",
     tag: "POPULAR",
     desc: "Your 4R photos transformed into high-quality fridge magnets. The keepsake guests actually keep.",
-    img: IMGS.party4,
-    detailImg: IMGS.party2,
+    img: package4rImg,
+    detailImg: package4rImg,
     features: [
       "4R-size magnet-backed prints",
       "Customized layout design",
@@ -83,8 +86,8 @@ const PACKAGES: Package[] = [
     price: "₱2,500",
     tag: "",
     desc: "Vertical photo strip bookmarks in a chic standee holder. Uniquely fun tokens your guests will treasure.",
-    img: IMGS.friends,
-    detailImg: IMGS.couple,
+    img: packageStripImg,
+    detailImg: packageStripImg,
     features: [
       "Photo strip prints (bookmark size)",
       "Customized strip layout design",
@@ -104,8 +107,8 @@ const PACKAGES: Package[] = [
     price: "₱3,500",
     tag: "",
     desc: "The beloved bookmark strip upgraded with magnetic backing. A collectible token for every guest.",
-    img: IMGS.group,
-    detailImg: IMGS.group,
+    img: packageStripImg,
+    detailImg: packageStripImg,
     features: [
       "Photo strip prints with magnet backing",
       "Customized strip layout design",
@@ -125,8 +128,8 @@ const PACKAGES: Package[] = [
     price: "₱3,000",
     tag: "",
     desc: "Personalized photo strips featuring a heartfelt message from the celebrant, elegantly printed and packed.",
-    img: IMGS.party1,
-    detailImg: IMGS.party1,
+    img: packageMessageImg,
+    detailImg: packageMessageImg,
     features: [
       "Photo strip prints with custom message",
       "Celebrant-personalized message area",
@@ -146,8 +149,8 @@ const PACKAGES: Package[] = [
     price: "₱3,500",
     tag: "BESTSELLER",
     desc: "Everything you love about the message strip — now with premium magnetic finish for lasting memories.",
-    img: IMGS.party2,
-    detailImg: IMGS.bride,
+    img: packageMessageImg,
+    detailImg: packageMessageImg,
     features: [
       "Photo strip prints with custom message",
       "Celebrant-personalized message area",
@@ -168,8 +171,8 @@ const PACKAGES: Package[] = [
     price: "₱3,800",
     tag: "NEW",
     desc: "A 3×4 Polaroid frame package with high-quality 4R prints and a free customized layout.",
-    img: promoImg,
-    detailImg: promoImg,
+    img: packagePolaroidImg,
+    detailImg: packagePolaroidImg,
     features: [
       "2 hours unlimited shots",
       "3×4 Polaroid frame",
@@ -189,8 +192,8 @@ const PACKAGES: Package[] = [
     price: "₱4,800",
     tag: "NEW",
     desc: "The magnetic version of the Polaroid Standee package for a lasting event keepsake.",
-    img: promoImg,
-    detailImg: promoImg,
+    img: packagePolaroidImg,
+    detailImg: packagePolaroidImg,
     features: [
       "2 hours unlimited shots",
       "3×4 Polaroid frame with magnetic finish",

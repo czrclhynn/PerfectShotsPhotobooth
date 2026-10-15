@@ -1,75 +1,34 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import logoImg from "@/imports/image-2.png";
-
-/* ─── image helper ─── */
-const u = (id: string, w = 700, h = 900) =>
-  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format`;
-
-/* ─── output types ─── */
-type OutputType = "4R" | "Strip" | "Magnet" | "Standee";
-type EventType  = "Birthday" | "Debut" | "Wedding" | "Graduation" | "Group";
+import { loadAdminData } from "@/data/adminData";
+import { SYSTEM_EVENT_TYPES, SYSTEM_PACKAGE_TYPES } from "@/data/catalog";
 
 interface Sample {
   id: string;
   src: string;
   thumb: string;
-  output: OutputType;
-  event: EventType;
+  output: string;
+  event: string;
   label: string;
   aspect: "portrait" | "landscape" | "square" | "tall";
 }
 
-/* ─── gallery data — 28 items ─── */
-const SAMPLES: Sample[] = [
-  // Wedding
-  { id:"w1", src: u("1596457221755-b96bc3a6df18",1200,1800), thumb: u("1596457221755-b96bc3a6df18",600,900),   output:"4R",      event:"Wedding",    label:"Wedding 4R Print",        aspect:"tall" },
-  { id:"w2", src: u("1721401870202-8e2264ecced2",1200,1800), thumb: u("1721401870202-8e2264ecced2",600,900),   output:"Strip",   event:"Wedding",    label:"Wedding Strip",            aspect:"tall" },
-  { id:"w3", src: u("1624727828618-ee42ef2ec5cf",1200,800),  thumb: u("1624727828618-ee42ef2ec5cf",600,400),  output:"Magnet",  event:"Wedding",    label:"Wedding Magnet",           aspect:"landscape" },
-  { id:"w4", src: u("1596457221755-b96bc3a6df18",800,1200),  thumb: u("1596457221755-b96bc3a6df18",500,750),  output:"Standee", event:"Wedding",    label:"Wedding Standee",          aspect:"portrait" },
-
-  // Debut
-  { id:"d1", src: u("1583070012333-6cc68114bedf",1000,1500), thumb: u("1583070012333-6cc68114bedf",500,750),  output:"4R",      event:"Debut",      label:"Debut 4R — Lace Gown",    aspect:"tall" },
-  { id:"d2", src: u("1604812651800-d14f7949aa12",800,1200),  thumb: u("1604812651800-d14f7949aa12",500,750),  output:"Strip",   event:"Debut",      label:"Debut Strip",             aspect:"portrait" },
-  { id:"d3", src: u("1771019973254-2e5fe9c51db7",900,1200),  thumb: u("1771019973254-2e5fe9c51db7",500,670),  output:"Magnet",  event:"Debut",      label:"Debut Magnet",            aspect:"portrait" },
-  { id:"d4", src: u("1633926947455-5e779c3de5c6",800,1200),  thumb: u("1633926947455-5e779c3de5c6",500,750),  output:"4R",      event:"Debut",      label:"Debut 4R — Veil",         aspect:"portrait" },
-  { id:"d5", src: u("1549277786-e864938007ad",800,1200),     thumb: u("1549277786-e864938007ad",500,750),     output:"Standee", event:"Debut",      label:"Debut Standee",           aspect:"portrait" },
-  { id:"d6", src: u("1550478869-1f9d247b6980",800,1200),     thumb: u("1550478869-1f9d247b6980",500,750),     output:"Strip",   event:"Debut",      label:"Debut Strip — Portrait",  aspect:"portrait" },
-
-  // Birthday
-  { id:"b1", src: u("1758275557598-00d4d4b78ef0",1200,800),  thumb: u("1758275557598-00d4d4b78ef0",600,400),  output:"4R",      event:"Birthday",   label:"Birthday 4R",             aspect:"landscape" },
-  { id:"b2", src: u("1758275557663-3f43f43d2a45",900,1200),  thumb: u("1758275557663-3f43f43d2a45",500,670),  output:"Strip",   event:"Birthday",   label:"Birthday Strip",          aspect:"portrait" },
-  { id:"b3", src: u("1758275557764-0fc337d4b747",900,900),   thumb: u("1758275557764-0fc337d4b747",500,500),  output:"Magnet",  event:"Birthday",   label:"Birthday Magnet",         aspect:"square" },
-  { id:"b4", src: u("1758275557588-12e336174500",1200,800),  thumb: u("1758275557588-12e336174500",600,400),  output:"Standee", event:"Birthday",   label:"Birthday Standee",        aspect:"landscape" },
-  { id:"b5", src: u("1504196606672-aef5c9cefc92",800,1200),  thumb: u("1504196606672-aef5c9cefc92",500,750),  output:"4R",      event:"Birthday",   label:"Birthday 4R — Balloon",   aspect:"portrait" },
-  { id:"b6", src: u("1531566199621-dc7f0969b1e4",800,1200),  thumb: u("1531566199621-dc7f0969b1e4",500,750),  output:"Strip",   event:"Birthday",   label:"Birthday Strip — Pastel", aspect:"portrait" },
-  { id:"b7", src: u("1607991097055-7ff2829b0d6d",800,1200),  thumb: u("1607991097055-7ff2829b0d6d",500,750),  output:"Magnet",  event:"Birthday",   label:"Birthday Magnet — HBD",   aspect:"portrait" },
-
-  // Group / Friends
-  { id:"g1", src: u("1568680328385-4d5d41a69eee",1200,800),  thumb: u("1568680328385-4d5d41a69eee",600,400),  output:"4R",      event:"Group",      label:"Group 4R Shot",           aspect:"landscape" },
-  { id:"g2", src: u("1599318011235-904154a09c36",1200,800),  thumb: u("1599318011235-904154a09c36",600,400),  output:"Strip",   event:"Group",      label:"Group Strip",             aspect:"landscape" },
-  { id:"g3", src: u("1581900015930-55d5bab38c99",1200,800),  thumb: u("1581900015930-55d5bab38c99",600,400),  output:"Magnet",  event:"Group",      label:"Group Magnet",            aspect:"landscape" },
-  { id:"g4", src: u("1581740013926-5fea72b8e72a",1200,800),  thumb: u("1581740013926-5fea72b8e72a",600,400),  output:"Standee", event:"Group",      label:"Group Standee",           aspect:"landscape" },
-  { id:"g5", src: u("1581740775952-8b0c23849f87",1200,800),  thumb: u("1581740775952-8b0c23849f87",600,400),  output:"4R",      event:"Group",      label:"Group 4R — Lying Down",   aspect:"landscape" },
-  { id:"g6", src: u("1726864055959-edb5bbb633e7",1200,800),  thumb: u("1726864055959-edb5bbb633e7",600,400),  output:"Strip",   event:"Group",      label:"Group Strip — Fun Poses", aspect:"landscape" },
-
-  // Graduation
-  { id:"gr1", src: u("1618355776464-8666794d2520",800,1200), thumb: u("1618355776464-8666794d2520",500,750),  output:"4R",      event:"Graduation", label:"Grad 4R — Cap & Gown",    aspect:"portrait" },
-  { id:"gr2", src: u("1624727828618-ee42ef2ec5cf",800,1200), thumb: u("1624727828618-ee42ef2ec5cf",500,750),  output:"Strip",   event:"Graduation", label:"Grad Strip",              aspect:"portrait" },
-  { id:"gr3", src: u("1621376225372-c86f16f47a09",800,1200), thumb: u("1621376225372-c86f16f47a09",500,750),  output:"Magnet",  event:"Graduation", label:"Grad Magnet",             aspect:"portrait" },
-  { id:"gr4", src: u("1619279302118-43033660826a",800,1200), thumb: u("1619279302118-43033660826a",500,750),  output:"Standee", event:"Graduation", label:"Grad Standee",            aspect:"portrait" },
-  { id:"gr5", src: u("1591604442449-ecc9943efabf",800,1200), thumb: u("1591604442449-ecc9943efabf",500,750),  output:"4R",      event:"Graduation", label:"Grad 4R — Bride Portrait",aspect:"portrait" },
-];
-
-const FILTERS: Array<"ALL" | OutputType> = ["ALL","4R","Strip","Magnet","Standee"];
 const NAV = ["Home","Packages","Layouts","Samples","How It Works","Feedback","FAQ"];
 
-const EVENT_COLORS: Record<EventType, string> = {
-  Birthday:   "rgba(252,139,180,0.18)",
-  Debut:      "rgba(190,155,255,0.18)",
-  Wedding:    "rgba(200,200,200,0.15)",
-  Graduation: "rgba(100,180,255,0.18)",
-  Group:      "rgba(100,220,160,0.18)",
-};
+function getManagedSamples(): Sample[] {
+  return loadAdminData().samples
+    .filter((sample) => sample.status === "active" && sample.image)
+    .sort((a, b) => Number(b.featured) - Number(a.featured) || a.order - b.order)
+    .map((sample) => ({
+      id: sample.id,
+      src: sample.image,
+      thumb: sample.image,
+      output: sample.packageType || "Perfect Shots",
+      event: sample.eventType || "Other",
+      label: sample.name,
+      aspect: "square",
+    }));
+}
 
 /* ─── sketch decorations ─── */
 function SketchX({ size=60, opacity=0.2 }: { size?:number; opacity?:number }) {
@@ -268,9 +227,9 @@ function GalleryItem({ sample, index, onClick }: { sample: Sample; index: number
         alt={sample.label}
         onLoad={() => setLoaded(true)}
         style={{
-          width:"100%", height:"100%", objectFit:"cover", display:"block",
+          width:"100%", height:"100%", objectFit:"contain", display:"block",
           transition:"transform 0.4s, filter 0.3s",
-          transform: hovered ? "scale(1.06)" : "scale(1)",
+          transform:"scale(1)",
           filter: hovered ? "brightness(0.6) contrast(1.1)" : "brightness(0.82) contrast(1.06)",
           opacity: loaded ? 1 : 0,
         } as React.CSSProperties}
@@ -289,7 +248,7 @@ function GalleryItem({ sample, index, onClick }: { sample: Sample; index: number
       {/* event dot */}
       <div style={{
         position:"absolute", top:10, right:10,
-        background: EVENT_COLORS[sample.event],
+        background:"rgba(255,255,255,0.14)",
         border:"1px solid rgba(255,255,255,0.15)",
         backdropFilter:"blur(4px)",
         fontFamily:"'Space Mono',monospace", fontSize:"0.46rem", letterSpacing:"0.1em",
@@ -319,14 +278,15 @@ function GalleryItem({ sample, index, onClick }: { sample: Sample; index: number
 /* ─── main page ─── */
 export default function SamplesPage({ onNavigate }: { onNavigate: (page: string) => void }) {
   const [menuOpen, setMenuOpen]           = useState(false);
-  const [filter, setFilter]               = useState<"ALL" | OutputType>("ALL");
-  const [eventFilter, setEventFilter]     = useState<EventType | "ALL">("ALL");
+  const [samples, setSamples]             = useState<Sample[]>(() => getManagedSamples());
+  const [filter, setFilter]               = useState("ALL");
+  const [eventFilter, setEventFilter]     = useState("ALL");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
   const [visibleCount, setVisibleCount]   = useState(16);
   const [isLoadingMore, setLoadingMore]   = useState(false);
   const loaderRef = useRef<HTMLDivElement>(null);
 
-  const filtered = SAMPLES.filter(s => {
+  const filtered = samples.filter(s => {
     const matchOutput = filter === "ALL" || s.output === filter;
     const matchEvent  = eventFilter === "ALL" || s.event === eventFilter;
     return matchOutput && matchEvent;
@@ -350,11 +310,19 @@ export default function SamplesPage({ onNavigate }: { onNavigate: (page: string)
   /* reset count when filter changes */
   useEffect(() => { setVisibleCount(16); }, [filter, eventFilter]);
 
+  useEffect(() => {
+    const refresh = () => setSamples(getManagedSamples());
+    window.addEventListener("perfect-shots-data-updated", refresh);
+    window.addEventListener("storage", refresh);
+    return () => {
+      window.removeEventListener("perfect-shots-data-updated", refresh);
+      window.removeEventListener("storage", refresh);
+    };
+  }, []);
+
   const openLightbox = useCallback((idx: number) => setLightboxIndex(idx), []);
   const closeLightbox = useCallback(() => setLightboxIndex(null), []);
   const navLightbox   = useCallback((i: number) => setLightboxIndex(i), []);
-
-  const EVENT_FILTERS: Array<EventType | "ALL"> = ["ALL","Birthday","Debut","Wedding","Graduation","Group"];
 
   return (
     <div style={{ background:"#111010", color:"#f0ece3", minHeight:"100vh", overflowX:"hidden" }}>
@@ -421,12 +389,11 @@ export default function SamplesPage({ onNavigate }: { onNavigate: (page: string)
           {/* stat row */}
           <div style={{ display:"inline-flex", gap:0, border:"1px solid rgba(255,255,255,0.1)", flexWrap:"wrap", justifyContent:"center" }}>
             {[
-              { n: SAMPLES.filter(s=>s.output==="4R").length,      l:"4R Shots" },
-              { n: SAMPLES.filter(s=>s.output==="Strip").length,   l:"Strips" },
-              { n: SAMPLES.filter(s=>s.output==="Magnet").length,  l:"Magnets" },
-              { n: SAMPLES.filter(s=>s.output==="Standee").length, l:"Standees" },
+              { n: samples.length, l:"Real samples" },
+              { n: new Set(samples.map((sample) => sample.output)).size, l:"Package types" },
+              { n: new Set(samples.map((sample) => sample.event)).size, l:"Event types" },
             ].map((s,i) => (
-              <div key={i} style={{ padding:"0.85rem 1.5rem", borderRight: i<3 ? "1px solid rgba(255,255,255,0.1)" : "none", textAlign:"center" }}>
+              <div key={i} style={{ padding:"0.85rem 1.5rem", borderRight: i<2 ? "1px solid rgba(255,255,255,0.1)" : "none", textAlign:"center" }}>
                 <div style={{ fontFamily:"'Anton',sans-serif", fontSize:"1.5rem", lineHeight:1 }}>{s.n}</div>
                 <div style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.48rem", letterSpacing:"0.13em", color:"rgba(255,255,255,0.35)", marginTop:3 }}>{s.l.toUpperCase()}</div>
               </div>
@@ -450,26 +417,21 @@ export default function SamplesPage({ onNavigate }: { onNavigate: (page: string)
       <section className="crosshatch-bg" style={{ padding:"4rem 1.5rem 0" }}>
         <div style={{ maxWidth:1280, margin:"0 auto" }}>
 
-          {/* Output type filters */}
-          <div style={{ display:"flex", flexWrap:"wrap", gap:"0.4rem", marginBottom:"1rem", alignItems:"center" }}>
-            <span style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.54rem", letterSpacing:"0.16em", color:"rgba(255,255,255,0.3)", marginRight:"0.25rem" }}>OUTPUT:</span>
-            {FILTERS.map(f => (
-              <button key={f} onClick={() => setFilter(f)}
-                style={{ fontFamily:"'Barlow Condensed',sans-serif", fontWeight:700, fontSize:"0.85rem", letterSpacing:"0.12em", padding:"0.5rem 1.25rem", border:"1px solid", borderColor: filter===f ? "#fff" : "rgba(255,255,255,0.14)", background: filter===f ? "#fff" : "none", color: filter===f ? "#111" : "rgba(255,255,255,0.5)", cursor:"pointer", transition:"all 0.2s" }}>
-                {f}
-              </button>
-            ))}
-          </div>
-
-          {/* Event type filters */}
-          <div style={{ display:"flex", flexWrap:"wrap", gap:"0.35rem", marginBottom:"3rem", alignItems:"center" }}>
-            <span style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.54rem", letterSpacing:"0.16em", color:"rgba(255,255,255,0.3)", marginRight:"0.25rem" }}>EVENT:</span>
-            {EVENT_FILTERS.map(f => (
-              <button key={f} onClick={() => setEventFilter(f)}
-                style={{ fontFamily:"'Barlow Condensed',sans-serif", fontWeight:600, fontSize:"0.8rem", letterSpacing:"0.1em", padding:"0.38rem 1rem", border:"1px solid", borderColor: eventFilter===f ? "rgba(255,255,255,0.6)" : "rgba(255,255,255,0.1)", background: eventFilter===f ? "rgba(255,255,255,0.08)" : "none", color: eventFilter===f ? "#fff" : "rgba(255,255,255,0.4)", cursor:"pointer", transition:"all 0.2s" }}>
-                {f}
-              </button>
-            ))}
+          <div style={{ display:"flex", flexWrap:"wrap", gap:"1rem", marginBottom:"3rem", alignItems:"flex-end" }}>
+            <label style={{ display:"flex", flexDirection:"column", gap:"0.45rem", minWidth:240 }}>
+              <span style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.54rem", letterSpacing:"0.16em", color:"rgba(255,255,255,0.3)" }}>PACKAGE</span>
+              <select value={filter} onChange={(event) => setFilter(event.target.value)} style={{ height:44, background:"#171717", border:"1px solid rgba(255,255,255,0.16)", color:"#f0ece3", padding:"0 0.85rem", fontFamily:"'DM Sans',sans-serif" }}>
+                <option value="ALL">All Packages</option>
+                {SYSTEM_PACKAGE_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+              </select>
+            </label>
+            <label style={{ display:"flex", flexDirection:"column", gap:"0.45rem", minWidth:220 }}>
+              <span style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.54rem", letterSpacing:"0.16em", color:"rgba(255,255,255,0.3)" }}>EVENT TYPE</span>
+              <select value={eventFilter} onChange={(event) => setEventFilter(event.target.value)} style={{ height:44, background:"#171717", border:"1px solid rgba(255,255,255,0.16)", color:"#f0ece3", padding:"0 0.85rem", fontFamily:"'DM Sans',sans-serif" }}>
+                <option value="ALL">All Event Types</option>
+                {SYSTEM_EVENT_TYPES.map((type) => <option key={type} value={type}>{type}</option>)}
+              </select>
+            </label>
             {/* result count */}
             <span style={{ marginLeft:"auto", fontFamily:"'Space Mono',monospace", fontSize:"0.52rem", letterSpacing:"0.1em", color:"rgba(255,255,255,0.25)" }}>
               {filtered.length} SHOT{filtered.length !== 1 ? "S" : ""}
@@ -529,17 +491,12 @@ export default function SamplesPage({ onNavigate }: { onNavigate: (page: string)
       <section style={{ padding:"5rem 1.5rem", background:"#0d0d0d", overflow:"hidden" }}>
         <div style={{ maxWidth:1280, margin:"0 auto" }}>
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr 1fr", gap:"1.25px", background:"rgba(255,255,255,0.05)" }} className="collage-row">
-            {[
-              { src: u("1568680328385-4d5d41a69eee",700,500), label:"Group 4R", tag:"4R" },
-              { src: u("1604812651800-d14f7949aa12",500,750), label:"Debut Strip", tag:"Strip" },
-              { src: u("1596457221755-b96bc3a6df18",500,750), label:"Wedding Magnet", tag:"Magnet" },
-              { src: u("1618355776464-8666794d2520",500,750), label:"Grad Standee", tag:"Standee" },
-            ].map((c,i) => (
+            {samples.slice(0, 4).map((c,i) => (
               <div key={i} style={{ position:"relative", overflow:"hidden", aspectRatio:"3/4", background:"#1a1a1a" }}>
-                <img src={c.src} alt={c.label} style={{ width:"100%", height:"100%", objectFit:"cover", filter:"brightness(0.65) contrast(1.05)" }}/>
+                <img src={c.src} alt={c.label} style={{ width:"100%", height:"100%", objectFit:"contain", filter:"brightness(0.75) contrast(1.05)" }}/>
                 <div style={{ position:"absolute", inset:0, background:"linear-gradient(to top, rgba(0,0,0,0.7) 0%, transparent 50%)" }}/>
                 <div style={{ position:"absolute", bottom:14, left:14 }}>
-                  <div style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.5rem", letterSpacing:"0.14em", color:"rgba(255,255,255,0.45)", marginBottom:4 }}>{c.tag}</div>
+                  <div style={{ fontFamily:"'Space Mono',monospace", fontSize:"0.5rem", letterSpacing:"0.14em", color:"rgba(255,255,255,0.45)", marginBottom:4 }}>{c.output}</div>
                   <div style={{ fontFamily:"'Barlow Condensed',sans-serif", fontWeight:800, fontSize:"1.1rem" }}>{c.label}</div>
                 </div>
               </div>
