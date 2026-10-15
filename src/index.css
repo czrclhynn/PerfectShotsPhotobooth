@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,900&family=Anton&family=DM+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&family=Permanent+Marker&display=swap');
+@import 'tailwindcss';
+
+html, body, #root {
+  height: 100%;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: #111010;
+  color: #f0ece3;
+  font-family: 'DM Sans', sans-serif;
+  overflow-x: hidden;
+}
+
+/* Grain texture */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.045;
+  pointer-events: none;
+  z-index: 9998;
+}
+
+::-webkit-scrollbar { width: 3px; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.1); }
+
+/* Halftone dot bg util */
+.halftone-bg {
+  background-image: radial-gradient(circle, rgba(255,255,255,0.06) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* Crosshatch util */
+.crosshatch-bg {
+  background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 8px),
+    repeating-linear-gradient(-45deg, rgba(255,255,255,0.03) 0px, rgba(255,255,255,0.03) 1px, transparent 1px, transparent 8px);
+}
+
+/* Stripe diagonal util */
+.stripe-bg {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent,
+    transparent 6px,
+    rgba(255,255,255,0.025) 6px,
+    rgba(255,255,255,0.025) 7px
+  );
+}
+
+/* Photo print effect */
+.photo-print {
+  background: #fff;
+  padding: 7px 7px 28px;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.7), 0 2px 6px rgba(0,0,0,0.5);
+}
+.photo-strip {
+  background: #fff;
+  padding: 5px 5px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.6);
+}
+
+/* Tape */
+.tape-strip {
+  background: rgba(255,250,190,0.48);
+  backdrop-filter: blur(1px);
+  position: absolute;
+  z-index: 10;
+}
+
+/* Mixed headline letters */
+.letter-outline {
+  -webkit-text-stroke: 3px #fff;
+  color: transparent;
+  display: inline-block;
+}
+.letter-block {
+  background: #fff;
+  color: #111;
+  display: inline-block;
+  padding: 0 0.06em;
+  line-height: 0.92;
+}
+.letter-solid {
+  color: #fff;
+  display: inline-block;
+}
+
+/* Nav hover line */
+.nav-link {
+  position: relative;
+  transition: color 0.2s;
+}
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 1.5px;
+  background: #fff;
+  transition: width 0.22s;
+}
+.nav-link:hover::after { width: 100%; }
+.nav-link:hover { color: #fff !important; }
+
+/* Card hover */
+.pkg-card { transition: transform 0.25s, box-shadow 0.25s; }
+.pkg-card:hover { transform: translateY(-5px); box-shadow: 0 16px 48px rgba(0,0,0,0.6); }
+
+/* Gallery hover */
+.gallery-item img { transition: transform 0.4s; }
+.gallery-item:hover img { transform: scale(1.06); }
+
+/* Accordion */
+.accordion-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.35s ease;
+}
+.accordion-content.open { max-height: 300px; }
+
+/* Marquee */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 22s linear infinite;
+  display: flex;
+  white-space: nowrap;
+}
+
+/* Silver shimmer for logo text */
+@keyframes silver {
+  0%   { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+.silver-text {
+  background: linear-gradient(90deg, #888 0%, #e8e8e8 40%, #aaa 60%, #ccc 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: silver 3s linear infinite;
+}
+
+/* Step ghost number */
+.ghost-num {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(6rem, 12vw, 10rem);
+  color: rgba(255,255,255,0.04);
+  line-height: 1;
+  position: absolute;
+  top: -0.15em;
+  left: -0.1em;
+  pointer-events: none;
+  user-select: none;
+}

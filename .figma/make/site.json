@@ -1,0 +1,10 @@
+{
+  "description": "Offers a stylish, user-friendly platform for booking photobooth packages with customizable layouts and samples, perfect for Filipino event celebrations.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
