@@ -1,10 +1,11 @@
 {
-  "description": "Offers a stylish, user-friendly platform for booking photobooth packages with customizable layouts and samples, perfect for Filipino event celebrations.",
+  "description": "Real keepsakes for your celebration. Explore Perfect Shots packages, view real sample outputs, and request your event date.",
   "robots": {
     "index": false
   },
   "accessibility": {
     "addBypassLinks": false,
     "ignoreReducedMotion": false
-  }
+  },
+  "title": "Perfect Shots Photobooth PH"
 }

@@ -1,0 +1,13 @@
+{
+  "semi": true,
+  "singleQuote": false,
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    ".local",
+    "var",
+    "test-results",
+    "playwright-report",
+    "pnpm-lock.yaml"
+  ]
+}
