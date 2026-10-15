@@ -5,6 +5,16 @@ import packageMessageImg from "../packages/487941967_9593500980716626_2750301961
 import packageStripImg from "../packages/488184941_9593500844049973_2978490226544787085_n.jpg";
 import package4rImg from "../packages/488246277_9593500790716645_6855577512971705182_n.jpg";
 import packagePolaroidImg from "../packages/488837375_9593500807383310_3250914262167969876_n.jpg";
+import sample4rBirthdayImg from "../assets/images/4R/829508250_1121012003648382_4199104771591100325_n.jpg";
+import sample4rDebutImg from "../assets/images/4R/827410632_1121079540308295_2634377257458982159_n.jpg";
+import sample4rWeddingImg from "../assets/images/4R/837303712_1130235096059406_2990396977197573338_n.jpg";
+import sampleDedicationImg from "../assets/images/Strip Dedication/790426027_1096322982783951_8468782835076672626_n.jpg";
+import sampleStripBirthdayImg from "../assets/images/Strip/661073022_969650162117901_4886145373419887834_n.jpg";
+import sampleStripDebutImg from "../assets/images/Strip/682147332_991180949964822_5895681623426973379_n.jpg";
+import samplePolaroidImg from "../assets/images/polaroid/778958004_1084863323929917_3255830678209466274_n.jpg";
+import sampleSingleShotImg from "../assets/images/single shots (freebies)/845653849_1134145945668321_9104692147069976012_n.jpg";
+import heroStripBlueImg from "../assets/images/hero/strip-blue.png";
+import heroStripDedicationImg from "../assets/images/hero/strip-dedication.png";
 import PackagesPage from "@/pages/PackagesPage";
 import LayoutsPage from "@/pages/LayoutsPage";
 import SamplesPage from "@/pages/SamplesPage";
@@ -23,22 +33,6 @@ import AdminWorkspacePage, { AdminSection } from "@/pages/AdminWorkspacePage";
 import { loadAdminData } from "@/data/adminData";
 
 type Page = "home" | "packages" | "layouts" | "samples" | "how-it-works" | "booking" | "booking-status" | "feedback" | "faq" | "admin" | "admin-dashboard" | "admin-booking-detail" | "admin-bookings" | "admin-calendar" | "admin-packages" | `admin-${AdminSection}`;
-
-/* ─── Unsplash image helper ─── */
-const u = (id: string, w = 800, h = 600) =>
-  `https://images.unsplash.com/photo-${id}?w=${w}&h=${h}&fit=crop&auto=format`;
-
-const IMGS = {
-  wedding:  u("1596457221755-b96bc3a6df18", 600, 900),
-  party1:   u("1758275557598-00d4d4b78ef0", 700, 500),
-  party2:   u("1758275557663-3f43f43d2a45", 700, 900),
-  party3:   u("1758275557764-0fc337d4b747", 700, 700),
-  party4:   u("1758275557588-12e336174500", 700, 500),
-  friends:  u("1596367437430-ba4c9a7456ac", 800, 600),
-  group:    u("1724861813067-6398fdc681d9", 800, 600),
-  couple:   u("1721401870202-8e2264ecced2", 600, 900),
-  bride:    u("1591604442449-ecc9943efabf", 600, 900),
-};
 
 /* ─── Data ─── */
 const NAV = ["Home","Packages","Layouts","Samples","How It Works","Feedback","FAQ"];
@@ -359,40 +353,33 @@ export default function App() {
             {/* 4R centre */}
             <div className="photo-print" style={{ position:"absolute", top:"50%", left:"50%", transform:"translate(-52%,-50%) rotate(-3deg)", width:210, zIndex:5 }}>
               <Tape w={58} h={17} rotate={-10} top={-10} left={72} />
-              <img src={IMGS.wedding} alt="4R wedding print" style={{ width:"100%", height:260, objectFit:"cover", display:"block" }}/>
+              <img src={sample4rWeddingImg} alt="Real wedding 4R photobooth output" style={{ width:"100%", height:260, objectFit:"contain", background:"#eee", display:"block" }}/>
               <div style={{ textAlign:"center", marginTop:6, fontFamily:"'Space Mono',monospace", fontSize:"0.5rem", letterSpacing:"0.15em", color:"#555" }}>4R PRINT</div>
             </div>
 
             {/* Strip left */}
             <div className="photo-strip" style={{ position:"absolute", top:"12%", left:"4%", transform:"rotate(7deg)", width:84, zIndex:4 }}>
               <Tape w={40} h={14} rotate={9} top={-9} left={18}/>
-              {[IMGS.party1, IMGS.party2, IMGS.party3].map((s,i) => (
-                <img key={i} src={s} alt="strip" style={{ width:"100%", height:74, objectFit:"cover", display:"block", marginBottom: i<2?2:0 }}/>
-              ))}
+              <img src={heroStripBlueImg} alt="Real blue birthday photo strip output" style={{ width:"100%", height:250, objectFit:"contain", display:"block" }}/>
             </div>
 
             {/* Strip right */}
             <div className="photo-strip" style={{ position:"absolute", top:"6%", right:"7%", transform:"rotate(-9deg)", width:84, zIndex:6 }}>
               <Tape w={40} h={14} rotate={-11} top={-9} left={18}/>
-              {[IMGS.party4, IMGS.friends, IMGS.party2].map((s,i) => (
-                <img key={i} src={s} alt="strip" style={{ width:"100%", height:74, objectFit:"cover", display:"block", marginBottom: i<2?2:0 }}/>
-              ))}
+              <img src={heroStripDedicationImg} alt="Real birthday and baptism dedication strip output" style={{ width:"100%", height:255, objectFit:"contain", display:"block" }}/>
             </div>
 
-            {/* Magnet bottom-left */}
+            {/* Single shot bottom-left */}
             <div className="photo-print" style={{ position:"absolute", bottom:"14%", left:"5%", transform:"rotate(-6deg)", width:148, zIndex:7 }}>
-              <img src={IMGS.group} alt="magnet" style={{ width:"100%", height:115, objectFit:"cover", display:"block" }}/>
-              <div style={{ position:"absolute", top:6, right:6, background:"#fff", borderRadius:"50%", width:18, height:18, display:"flex", alignItems:"center", justifyContent:"center" }}>
-                <svg width="10" height="10" viewBox="0 0 20 20" fill="#111"><path d="M5 2h10v8a5 5 0 01-10 0V2zm3 0v7a2 2 0 004 0V2"/></svg>
-              </div>
-              <div style={{ textAlign:"center", marginTop:4, fontFamily:"'Space Mono',monospace", fontSize:"0.48rem", letterSpacing:"0.12em", color:"#444" }}>MAGNET</div>
+              <img src={sampleSingleShotImg} alt="Real complimentary single-shot portrait" style={{ width:"100%", height:115, objectFit:"cover", display:"block" }}/>
+              <div style={{ textAlign:"center", marginTop:4, fontFamily:"'Space Mono',monospace", fontSize:"0.48rem", letterSpacing:"0.12em", color:"#444" }}>SINGLE SHOT</div>
             </div>
 
-            {/* Standee bottom-right */}
-            <div className="photo-print" style={{ position:"absolute", bottom:"7%", right:"4%", transform:"rotate(4deg)", width:148, zIndex:3 }}>
-              <Tape w={48} h={14} rotate={7} top={-9} left={46}/>
-              <img src={IMGS.couple} alt="standee" style={{ width:"100%", height:158, objectFit:"cover", display:"block" }}/>
-              <div style={{ textAlign:"center", marginTop:4, fontFamily:"'Space Mono',monospace", fontSize:"0.48rem", letterSpacing:"0.12em", color:"#444" }}>STANDEE</div>
+            {/* Polaroid bottom-right */}
+            <div className="photo-print" style={{ position:"absolute", bottom:"7%", right:"4%", transform:"rotate(4deg)", width:296, zIndex:3 }}>
+              <Tape w={48} h={14} rotate={7} top={-9} left={124}/>
+              <img src={samplePolaroidImg} alt="Real birthday Polaroid output" style={{ width:"100%", height:158, objectFit:"cover", display:"block" }}/>
+              <div style={{ textAlign:"center", marginTop:4, fontFamily:"'Space Mono',monospace", fontSize:"0.48rem", letterSpacing:"0.12em", color:"#444" }}>POLAROID</div>
             </div>
 
             {/* Badge ribbon */}
@@ -533,7 +520,7 @@ export default function App() {
           </div>
 
           <div style={{ display:"grid", gridTemplateColumns:"1fr 1fr 1fr", gap:"0.5rem" }}>
-            {[IMGS.party1, IMGS.party2, IMGS.party3, IMGS.party4, IMGS.friends, IMGS.group].map((src, i) => (
+            {[sample4rDebutImg, sampleStripDebutImg, sampleDedicationImg, sample4rBirthdayImg, sampleStripBirthdayImg, samplePolaroidImg].map((src, i) => (
               <div key={i} className="gallery-item" style={{ aspectRatio: i%3===1 ? "3/4" : "2/3", overflow:"hidden", border:"1px solid rgba(255,255,255,0.08)", cursor:"pointer", position:"relative" }}>
                 <img src={src} alt={`Layout preview ${i+1}`} style={{ width:"100%", height:"100%", objectFit:"cover", filter:"brightness(0.65) grayscale(0.2)" }}/>
               </div>
