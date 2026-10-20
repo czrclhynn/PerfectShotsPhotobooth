@@ -579,13 +579,29 @@ export default function HomePage({ onNavigate: setPage }: { onNavigate: (page: s
                 style={{
                   position: "absolute",
                   top: "12%",
-                  left: "4%",
+                  left: "10%",
                   transform: "rotate(7deg)",
                   width: 84,
                   zIndex: 4,
                 }}
               >
                 <Tape w={40} h={14} rotate={9} top={-9} left={18} />
+                <div
+                  style={{
+                    position: "absolute",
+                    top: -30,
+                    left: 0,
+                    width: "100%",
+                    textAlign: "center",
+                    fontFamily: "'Space Mono',monospace",
+                    fontSize: "0.6rem",
+                    letterSpacing: "0.08em",
+                    color: "#f0ece3",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Strip
+                </div>
                 <Picture
                   src={heroStripBlueImg}
                   alt="Real blue birthday photo strip output"
@@ -603,14 +619,30 @@ export default function HomePage({ onNavigate: setPage }: { onNavigate: (page: s
                 className="photo-strip"
                 style={{
                   position: "absolute",
-                  top: "6%",
-                  right: "7%",
-                  transform: "rotate(-9deg)",
+                  top: "10%",
+                  right: "13%",
+                  transform: "rotate(-11deg)",
                   width: 84,
                   zIndex: 6,
                 }}
               >
-                <Tape w={40} h={14} rotate={-11} top={-9} left={18} />
+                <Tape w={40} h={14} rotate={11} top={-6} left={18} />
+                <div
+                  style={{
+                    position: "absolute",
+                    top: -30,
+                    left: 0,
+                    width: "100%",
+                    textAlign: "center",
+                    fontFamily: "'Space Mono',monospace",
+                    fontSize: "0.6rem",
+                    letterSpacing: "0.08em",
+                    color: "#f0ece3",
+                    whiteSpace: "nowrap",
+                  }}
+                >
+                  Strip Dedication
+                </div>
                 <Picture
                   src={heroStripDedicationImg}
                   alt="Real birthday and baptism dedication strip output"
@@ -628,8 +660,8 @@ export default function HomePage({ onNavigate: setPage }: { onNavigate: (page: s
                 className="photo-print"
                 style={{
                   position: "absolute",
-                  bottom: "14%",
-                  left: "5%",
+                  bottom: "9%",
+                  left: "13%",
                   transform: "rotate(-6deg)",
                   width: 148,
                   zIndex: 7,
@@ -664,24 +696,36 @@ export default function HomePage({ onNavigate: setPage }: { onNavigate: (page: s
                 className="photo-print"
                 style={{
                   position: "absolute",
-                  bottom: "7%",
-                  right: "4%",
+                  bottom: "9%",
+                  right: "13%",
                   transform: "rotate(4deg)",
-                  width: 296,
-                  zIndex: 3,
+                  width: 148,
+                  zIndex: 8,
                 }}
               >
-                <Tape w={48} h={14} rotate={7} top={-9} left={124} />
-                <Picture
-                  src={samplePolaroidImg}
-                  alt="Real birthday Polaroid output"
+                <Tape w={40} h={14} rotate={7} top={-9} left={54} />
+                <div
                   style={{
                     width: "100%",
-                    height: 158,
-                    objectFit: "cover",
-                    display: "block",
+                    height: 115,
+                    position: "relative",
+                    overflow: "hidden",
+                    background: "#eee",
                   }}
-                />
+                >
+                  <Picture
+                    src={samplePolaroidImg}
+                    alt="Left half of a real birthday Polaroid output"
+                    style={{
+                      width: "200%",
+                      height: "100%",
+                      maxWidth: "none",
+                      objectFit: "cover",
+                      objectPosition: "left center",
+                      display: "block",
+                    }}
+                  />
+                </div>
                 <div
                   style={{
                     textAlign: "center",
