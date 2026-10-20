@@ -1,0 +1,352 @@
+[
+  {
+    "id": "repository-4r-acquaintance-party",
+    "name": "Acquaintance Party 4R Output",
+    "packageId": "4r-standee",
+    "eventTypeId": "party",
+    "image": "/media/samples/4R/792407415_1102503865499196_3934259826367382114_n.jpg",
+    "featured": true,
+    "displayOrder": 0,
+    "status": "active"
+  },
+  {
+    "id": "repository-4r-atasha",
+    "name": "Atasha Birthday and Christening 4R Output",
+    "packageId": "4r-standee",
+    "eventTypeId": "birthday",
+    "image": "/media/samples/4R/800811935_1108284168254499_3757498434033991924_n.jpg",
+    "featured": true,
+    "displayOrder": 1,
+    "status": "active"
+  },
+  {
+    "id": "repository-4r-nathalie",
+    "name": "Nathalie Joy Debut 4R Output",
+    "packageId": "4r-standee",
+    "eventTypeId": "debut",
+    "image": "/media/samples/4R/827410632_1121079540308295_2634377257458982159_n.jpg",
+    "featured": true,
+    "displayOrder": 2,
+    "status": "active"
+  },
+  {
+    "id": "repository-4r-elena",
+    "name": "Elena 60th Birthday 4R Output",
+    "packageId": "4r-standee",
+    "eventTypeId": "birthday",
+    "image": "/media/samples/4R/829508250_1121012003648382_4199104771591100325_n.jpg",
+    "featured": false,
+    "displayOrder": 3,
+    "status": "active"
+  },
+  {
+    "id": "repository-4r-wedding",
+    "name": "Wedding 4R Output",
+    "packageId": "4r-standee",
+    "eventTypeId": "wedding",
+    "image": "/media/samples/4R/837303712_1130235096059406_2990396977197573338_n.jpg",
+    "featured": true,
+    "displayOrder": 4,
+    "status": "active"
+  },
+  {
+    "id": "repository-strip-brynn",
+    "name": "Brynn Birthday Strip Output",
+    "packageId": "strip-standee",
+    "eventTypeId": "birthday",
+    "image": "/media/samples/Strip/661073022_969650162117901_4886145373419887834_n.jpg",
+    "featured": true,
+    "displayOrder": 5,
+    "status": "active"
+  },
+  {
+    "id": "repository-strip-chryztine",
+    "name": "Chryztine Debut Strip Output",
+    "packageId": "strip-standee",
+    "eventTypeId": "debut",
+    "image": "/media/samples/Strip/682147332_991180949964822_5895681623426973379_n.jpg",
+    "featured": false,
+    "displayOrder": 6,
+    "status": "active"
+  },
+  {
+    "id": "repository-strip-youth",
+    "name": "Seasons of Youth Strip Output",
+    "packageId": "strip-standee",
+    "eventTypeId": "other",
+    "image": "/media/samples/Strip/761641040_1071801085236141_7035749795392736300_n.jpg",
+    "featured": false,
+    "displayOrder": 7,
+    "status": "active"
+  },
+  {
+    "id": "repository-strip-alice",
+    "name": "Alice 50th Birthday Strip Output",
+    "packageId": "strip-standee",
+    "eventTypeId": "birthday",
+    "image": "/media/samples/Strip/825292418_1121211916961724_3014112481982443470_n.jpg",
+    "featured": false,
+    "displayOrder": 8,
+    "status": "active"
+  },
+  {
+    "id": "repository-strip-ylloissa",
+    "name": "Ylloissa Birthday Strip Output",
+    "packageId": "strip-standee",
+    "eventTypeId": "birthday",
+    "image": "/media/samples/Strip/842901323_1134087399007509_3668997888585643742_n.jpg",
+    "featured": false,
+    "displayOrder": 9,
+    "status": "active"
+  },
+  {
+    "id": "repository-dedication-nicomedes",
+    "name": "Nicomedes Birthday Dedication Strip",
+    "packageId": "message-standee",
+    "eventTypeId": "birthday",
+    "image": "/media/samples/Strip%20Dedication/760285907_1072766731806243_8226541689418171325_n.jpg",
+    "featured": false,
+    "displayOrder": 10,
+    "status": "active"
+  },
+  {
+    "id": "repository-dedication-lianne",
+    "name": "Lianne Audrey Debut Dedication Strip",
+    "packageId": "message-standee",
+    "eventTypeId": "debut",
+    "image": "/media/samples/Strip%20Dedication/790426027_1096322982783951_8468782835076672626_n.jpg",
+    "featured": true,
+    "displayOrder": 11,
+    "status": "active"
+  },
+  {
+    "id": "repository-dedication-ava",
+    "name": "Ava Birthday Dedication Strip",
+    "packageId": "message-standee",
+    "eventTypeId": "birthday",
+    "image": "/media/samples/Strip%20Dedication/808823265_1108206311595618_3047141968604025082_n.jpg",
+    "featured": false,
+    "displayOrder": 12,
+    "status": "active"
+  },
+  {
+    "id": "repository-dedication-jasmine",
+    "name": "Jasmine Birthday Dedication Strip",
+    "packageId": "message-standee",
+    "eventTypeId": "birthday",
+    "image": "/media/samples/Strip%20Dedication/825278774_1121150520301197_6164435256417964723_n.jpg",
+    "featured": false,
+    "displayOrder": 13,
+    "status": "active"
+  },
+  {
+    "id": "repository-dedication-amari",
+    "name": "Amari Baptism Dedication Strip",
+    "packageId": "message-standee",
+    "eventTypeId": "christening",
+    "image": "/media/samples/Strip%20Dedication/844394416_1135263775556538_3683089584223210422_n.jpg",
+    "featured": false,
+    "displayOrder": 14,
+    "status": "active"
+  },
+  {
+    "id": "repository-polaroid-year-end",
+    "name": "Year End Party Polaroid Output",
+    "packageId": "polaroid-standee",
+    "eventTypeId": "party",
+    "image": "/media/samples/polaroid/603899281_894968296252755_1158189937962232228_n.jpg",
+    "featured": false,
+    "displayOrder": 15,
+    "status": "active"
+  },
+  {
+    "id": "repository-polaroid-aceson",
+    "name": "Aceson Christening Polaroid Output",
+    "packageId": "polaroid-standee",
+    "eventTypeId": "christening",
+    "image": "/media/samples/polaroid/694699279_1002702698812647_2653503931523486475_n.jpg",
+    "featured": false,
+    "displayOrder": 16,
+    "status": "active"
+  },
+  {
+    "id": "repository-polaroid-baeleon",
+    "name": "Baeleon Birthday Polaroid Output",
+    "packageId": "polaroid-standee",
+    "eventTypeId": "birthday",
+    "image": "/media/samples/polaroid/778958004_1084863323929917_3255830678209466274_n.jpg",
+    "featured": true,
+    "displayOrder": 17,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-01",
+    "name": "Celebrity Booth Output 01",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/487831767_682967024119551_4807326496728451892_n.jpg",
+    "featured": false,
+    "displayOrder": 18,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-02",
+    "name": "Celebrity Booth Output 02",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/514335839_24030087399964744_7075563958592479806_n.jpg",
+    "featured": false,
+    "displayOrder": 19,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-03",
+    "name": "Celebrity Booth Output 03",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/514336387_24030086963298121_6167154865086490874_n.jpg",
+    "featured": false,
+    "displayOrder": 20,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-04",
+    "name": "Celebrity Booth Output 04",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/514348971_24030087076631443_7728283473116208041_n.jpg",
+    "featured": false,
+    "displayOrder": 21,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-05",
+    "name": "Celebrity Booth Output 05",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/514402051_24030087369964747_2842403867972199078_n.jpg",
+    "featured": false,
+    "displayOrder": 22,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-06",
+    "name": "Celebrity Booth Output 06",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/514525902_24030087109964773_8663476466272890589_n.jpg",
+    "featured": false,
+    "displayOrder": 23,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-07",
+    "name": "Celebrity Booth Output 07",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/514996453_24030087069964777_6623687603521799402_n.jpg",
+    "featured": false,
+    "displayOrder": 24,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-08",
+    "name": "Celebrity Booth Output 08",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/515093495_24030087296631421_8596716479434047151_n.jpg",
+    "featured": false,
+    "displayOrder": 25,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-09",
+    "name": "Celebrity Booth Output 09",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/515495918_24030087043298113_877888735191487997_n.jpg",
+    "featured": false,
+    "displayOrder": 26,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-10",
+    "name": "Celebrity Booth Output 10",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/515508864_24030087353298082_4905610315131596998_n.jpg",
+    "featured": false,
+    "displayOrder": 27,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-11",
+    "name": "Celebrity Booth Output 11",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/552866447_817903603959225_4985424242777837273_n.jpg",
+    "featured": false,
+    "displayOrder": 28,
+    "status": "active"
+  },
+  {
+    "id": "repository-celebrity-12",
+    "name": "Celebrity Booth Output 12",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/celebrities/842529807_1134034489012800_3945681966537286837_n.jpg",
+    "featured": false,
+    "displayOrder": 29,
+    "status": "active"
+  },
+  {
+    "id": "repository-single-shot-01",
+    "name": "Complimentary Single Shot 01",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/single%20shots%20(freebies)/772140743_1078842774531972_2823155326441982843_n.jpg",
+    "featured": false,
+    "displayOrder": 30,
+    "status": "active"
+  },
+  {
+    "id": "repository-single-shot-02",
+    "name": "Complimentary Single Shot 02",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/single%20shots%20(freebies)/789847164_1096298959453020_2833627554912809924_n.jpg",
+    "featured": false,
+    "displayOrder": 31,
+    "status": "active"
+  },
+  {
+    "id": "repository-single-shot-03",
+    "name": "Complimentary Single Shot 03",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/single%20shots%20(freebies)/796080984_1114465307636385_2067290047061253127_n.jpg",
+    "featured": false,
+    "displayOrder": 32,
+    "status": "active"
+  },
+  {
+    "id": "repository-single-shot-04",
+    "name": "Complimentary Single Shot 04",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/single%20shots%20(freebies)/844394416_1135296515553264_8364408066530596474_n.jpg",
+    "featured": false,
+    "displayOrder": 33,
+    "status": "active"
+  },
+  {
+    "id": "repository-single-shot-05",
+    "name": "Complimentary Single Shot 05",
+    "packageId": null,
+    "eventTypeId": "other",
+    "image": "/media/samples/single%20shots%20(freebies)/845653849_1134145945668321_9104692147069976012_n.jpg",
+    "featured": false,
+    "displayOrder": 34,
+    "status": "active"
+  }
+]

@@ -3,6 +3,11 @@ dist/
 build/
 .cache/
 .env*
+!.env.example
+.local/
+var/
+test-results/
+playwright-report/
 .vite/
 vite.config.*.timestamp-*
 *.tsbuildinfo
