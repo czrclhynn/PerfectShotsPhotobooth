@@ -289,7 +289,14 @@ test("booking is persisted once and totals are calculated from database prices",
   ids.bookings.push(booking.id);
   assert.equal(booking.totalAmount, 3800);
   assert.equal(booking.status, "pending");
-  assert.equal((await request("/admin/bookings?q=" + encodeURIComponent(testId))).data.total, 1);
+  const adminBookings = (
+    await request("/admin/bookings?q=" + encodeURIComponent(testId))
+  ).data;
+  assert.equal(adminBookings.total, 1);
+  assert.equal(adminBookings.items[0].clientName, "Integration Test " + testId);
+  assert.equal(adminBookings.items[0].eventDate, eventDate);
+  assert.equal(adminBookings.items[0].eventType, "Birthday");
+  assert.equal((await request("/admin/bookings/" + booking.id)).data.eventDate, eventDate);
   assert.equal(
     (
       await request("/public/bookings", {

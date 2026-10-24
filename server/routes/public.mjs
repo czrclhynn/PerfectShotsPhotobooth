@@ -25,7 +25,7 @@ publicRoutes.get("/catalog", async (req, res) => {
       query("SELECT * FROM service_areas WHERE status='active' ORDER BY fee,name"),
       query("SELECT * FROM event_types ORDER BY name"),
       query(
-        "SELECT f.id,f.name,f.rating,f.message,f.createdAt,e.name AS eventType FROM feedback f JOIN bookings b ON b.id=f.bookingId JOIN event_types e ON e.id=b.eventTypeId WHERE f.status='approved' ORDER BY f.createdAt DESC",
+        'SELECT f.id,f.name,f.rating,f.message,f.createdAt,e.name AS "eventType" FROM feedback f JOIN bookings b ON b.id=f.bookingId JOIN event_types e ON e.id=b.eventTypeId WHERE f.status=\'approved\' ORDER BY f.createdAt DESC',
       ),
       query("SELECT content,CAST(updatedAt AS TEXT) AS version FROM terms WHERE id=1"),
       query("SELECT value FROM settings WHERE id=1"),
@@ -74,7 +74,7 @@ const lookupSchema = z
   .strict();
 async function lookup(input) {
   const rows = await query(
-    "SELECT b.id,b.reference,b.status,b.paymentStatus,b.eventDate,b.startTime,b.endTime,b.packageName,b.totalAmount,b.amountPaid,b.createdAt,c.name AS clientName,e.name AS eventType FROM bookings b JOIN clients c ON c.id=b.clientId JOIN event_types e ON e.id=b.eventTypeId WHERE b.reference=? AND (LOWER(c.email)=LOWER(?) OR c.phone=?)",
+    'SELECT b.id,b.reference,b.status,b.paymentStatus,b."eventDate"::text AS "eventDate",b.startTime,b.endTime,b.packageName,b.totalAmount,b.amountPaid,b.createdAt,c.name AS "clientName",e.name AS "eventType" FROM bookings b JOIN clients c ON c.id=b.clientId JOIN event_types e ON e.id=b.eventTypeId WHERE b.reference=? AND (LOWER(c.email)=LOWER(?) OR c.phone=?)',
     [input.reference, input.contact, input.contact.replace(/[\s()-]/g, "")],
   );
   if (!rows.length)

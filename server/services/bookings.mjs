@@ -233,7 +233,7 @@ export async function saveBooking(input, user = null, id = null) {
     return { id: bookingId, reference, status, totalAmount };
   }, scheduleLock);
 }
-export const bookingSelect = `SELECT b.*,c.name AS clientName,c.email,c.phone,e.name AS eventType FROM bookings b JOIN clients c ON b.clientId=c.id JOIN event_types e ON e.id=b.eventTypeId`;
+export const bookingSelect = `SELECT b.*,b."eventDate"::text AS "eventDate",c.name AS "clientName",c.email,c.phone,e.name AS "eventType" FROM bookings b JOIN clients c ON b.clientId=c.id JOIN event_types e ON e.id=b.eventTypeId`;
 export async function bookingDetail(id) {
   const b = (await query(`${bookingSelect} WHERE b.id=?`, [id]))[0];
   if (!b) fail(404, "Booking not found.");
