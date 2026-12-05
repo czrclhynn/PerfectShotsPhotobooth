@@ -1,6 +1,6 @@
 # Perfect Shots Photobooth
 
-Perfect Shots Photobooth is a React 19, Vite 8, and Tailwind CSS 4 application with a same-origin Express API. The current backend uses **PostgreSQL through `pg`**. Customer bookings, admin changes, gallery metadata, availability, reports, and sessions use database records. Package prices come from the repository artwork, as confirmed by the owner.
+PerfectShots Photobooth is a photobooth system designed to capture, customize, and preserve memorable moments through fun and interactive photo experiences.
 
 ## What changed
 
